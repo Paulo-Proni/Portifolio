@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Paulo Proni — Portfólio Executivo</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&amp;family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;family=Poppins:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<style>
+  :root{
+    --ink:#14181D; --ink-soft:#525B57; --paper:#F4F4F0; --paper-card:#EAEBE4;
+    --line:#D2D5CC; --amber:#B4772A; --amber-deep:#8F5C1E; --teal:#3A5F58;
+    --navy:#171E27; --navy-soft:#212B38; --white:#FAFAF7;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{font-family:'Lora',serif; color:var(--ink); background:var(--paper); font-size:16px; line-height:1.65; -webkit-font-smoothing:antialiased;}
+  h1,h2,h3,.label,nav,button{font-family:'Poppins',sans-serif;}
+  .micro{font-family:'Barlow Condensed',sans-serif; letter-spacing:.03em;}
+  a{color:inherit;}
+  img,svg{display:block; max-width:100%;}
+  .wrap{max-width:1080px; margin:0 auto; padding:0 32px;}
+  section{padding:96px 0;}
+  @media(max-width:720px){ section{padding:64px 0;} .wrap{padding:0 22px;} }
+
+  /* ---------------- NAV ---------------- */
+  nav.topnav{position:fixed; top:0; left:0; right:0; z-index:50; padding:22px 0; transition:background .25s ease, padding .25s ease, border-color .25s ease; border-bottom:1px solid transparent;}
+  nav.topnav.solid{background:rgba(244,244,240,.92); backdrop-filter:blur(6px); padding:14px 0; border-color:var(--line);}
+  nav .wrap{display:flex; align-items:center; justify-content:space-between;}
+  .brand{font-weight:600; font-size:15px; letter-spacing:.01em; color:var(--white);}
+  nav.topnav.solid .brand{color:var(--ink);}
+  .navlinks{display:flex; gap:30px; list-style:none;}
+  .navlinks a{font-size:13.5px; font-weight:500; color:rgba(250,250,247,.82); text-decoration:none; transition:color .2s;}
+  nav.topnav.solid .navlinks a{color:var(--ink-soft);}
+  .navlinks a:hover{color:var(--amber);}
+  .nav-toggle{display:none; flex-direction:column; gap:4px; background:none; border:none; cursor:pointer; padding:6px;}
+  .nav-toggle span{width:22px; height:2px; background:var(--white);}
+  nav.topnav.solid .nav-toggle span{background:var(--ink);}
+  @media(max-width:760px){
+    .navlinks{position:fixed; top:0; right:0; height:100vh; width:min(76vw,300px); background:var(--navy); flex-direction:column; justify-content:center; gap:26px; padding:40px; transform:translateX(100%); transition:transform .3s ease; box-shadow:-8px 0 30px rgba(0,0,0,.25);}
+    .navlinks.open{transform:translateX(0);}
+    .navlinks a{color:var(--white); font-size:16px;}
+    .nav-toggle{display:flex;}
+  }
+
+  /* ---------------- HERO ---------------- */
+  .hero{background:var(--navy); color:var(--white); padding:168px 0 0 0; position:relative; overflow:hidden;}
+  .hero-inner{position:relative; z-index:2; padding-bottom:64px;}
+  .kicker{font-size:14px; color:#9BB0A8; margin-bottom:22px;}
+  .hero h1{font-size:clamp(34px,5.4vw,58px); font-weight:600; line-height:1.1; max-width:15ch; letter-spacing:-0.01em;}
+  .hero .sub{font-style:italic; font-size:17px; color:#C7CCC3; max-width:46ch; margin-top:20px;}
+  .current-tag{margin-top:34px; border-left:2px solid var(--amber); padding-left:16px; font-size:14px; line-height:1.7; color:#DEE1DA; max-width:44ch;}
+  .current-tag b{color:var(--white); font-weight:500;}
+
+  .stat-row{display:flex; border-top:1px solid #38414D; margin-top:60px; flex-wrap:wrap;}
+  .stat-cell{flex:1 1 180px; padding:26px 26px 34px 0; border-left:1px solid #38414D; padding-left:26px;}
+  .stat-cell:first-child{border-left:none; padding-left:0;}
+  .stat-cell .n{font-size:30px; font-weight:600; color:var(--amber);}
+  .stat-cell .l{font-size:14px; color:#9EA8A3; margin-top:6px; line-height:1.4;}
+
+  .topo-wrap{position:absolute; top:0; right:0; bottom:0; width:min(46vw,520px); opacity:.95; z-index:1;}
+  @media(max-width:760px){ .topo-wrap{opacity:.35; width:100%;} }
+
+  /* ---------------- SECTION HEAD ---------------- */
+  .shead{display:flex; align-items:baseline; gap:14px; border-bottom:1px solid var(--line); padding-bottom:14px; margin-bottom:40px;}
+  .shead .num{font-size:13px; color:var(--ink-soft);}
+  .shead h2{font-size:26px; font-weight:600; letter-spacing:-0.01em;}
+
+  /* ---------------- PERFIL ---------------- */
+  #perfil{background:var(--paper);}
+  .intro{font-size:17.5px; max-width:64ch; line-height:1.8;}
+  .intro .drop{font-family:'Poppins'; font-weight:600; font-size:19px;}
+
+  .scope-grid{display:flex; flex-wrap:wrap; border-top:1px solid var(--line); margin-top:44px;}
+  .scope-cell{flex:1 1 150px; border-bottom:1px solid var(--line); border-right:1px solid var(--line); padding:22px 18px 22px 0;}
+  .scope-cell:last-child{border-right:none;}
+  .scope-cell .n{font-family:'Poppins'; font-weight:600; font-size:26px;}
+  .scope-cell .l{font-size:12.5px; color:var(--ink-soft); margin-top:6px; letter-spacing:.02em;}
+
+  .env-strip{margin-top:32px; border-left:2px solid var(--teal); padding-left:16px; font-size:14.5px; color:var(--ink-soft); max-width:64ch; line-height:1.7;}
+
+  .blocks{display:flex; flex-wrap:wrap; gap:40px; margin-top:52px;}
+  .block{flex:1 1 260px;}
+  .block h3{font-size:15.5px; font-weight:600; margin-bottom:10px; display:flex; align-items:center; gap:10px;}
+  .node-mark{width:7px; height:7px; background:var(--amber); transform:rotate(45deg); flex:none;}
+  .block p{font-size:14.5px; color:var(--ink-soft); line-height:1.7;}
+
+  /* ---------------- TRAJETORIA ---------------- */
+  #trajetoria{background:var(--paper-card);}
+  .tl{position:relative; padding-left:8px; max-width:70ch;}
+  .tl::before{content:""; position:absolute; left:1px; top:6px; bottom:6px; width:1px; background:var(--line);}
+  .tl-item{position:relative; padding:0 0 34px 30px;}
+  .tl-item::before{content:""; position:absolute; left:-4px; top:4px; width:9px; height:9px; border-radius:50%; border:2px solid var(--amber); background:var(--paper-card);}
+  .tl-item.current::before{border-color:var(--teal); background:var(--teal);}
+  .tl-item .period{font-size:13px; color:var(--amber-deep); font-weight:600;}
+  .tl-item .org{font-family:'Poppins'; font-weight:600; font-size:18px; margin-top:4px;}
+  .tl-item.current .org{color:var(--teal);}
+  .tl-item .role{font-style:italic; color:var(--ink-soft); font-size:14.5px; margin-top:2px;}
+  .tl-item .role.ph{color:var(--amber-deep); font-style:italic;}
+
+  .edu-row{display:flex; flex-wrap:wrap; gap:28px; margin-top:44px; border-top:1px solid var(--line); padding-top:36px;}
+  .edu-item{flex:1 1 220px;}
+  .edu-item .deg{font-family:'Poppins'; font-weight:600; font-size:15px;}
+  .edu-item .inst{font-style:italic; color:var(--ink-soft); font-size:13.5px; margin-top:3px;}
+  .edu-item .per{font-size:12.5px; color:var(--amber-deep); margin-top:4px;}
+
+  /* ---------------- CASES ---------------- */
+  #cases{background:var(--paper);}
+  .case{padding:44px 0;}
+  .case + .case{border-top:1px solid var(--line);}
+  .case-title{font-family:'Poppins'; font-weight:600; font-size:20px;}
+  .case-context{font-style:italic; color:var(--ink-soft); font-size:14px; margin-top:4px;}
+
+  .pae{display:flex; flex-wrap:wrap; gap:24px; margin-top:24px; border-top:1px solid var(--line); padding-top:22px;}
+  .pae-col{flex:1 1 220px; border-left:2px solid var(--paper-card); padding-left:16px;}
+  .pae-col:first-child{border-left:2px solid var(--amber);}
+  .pae-col .lab{font-size:13px; color:var(--teal); font-weight:600; margin-bottom:6px;}
+  .pae-col p{font-size:14px; color:var(--ink); line-height:1.6;}
+
+  .metric-bar{position:relative; height:56px; margin:34px 40px 8px 4px; max-width:520px;}
+  .metric-bar .track{position:absolute; top:26px; left:0; right:0; border-top:2px solid var(--amber);}
+  .metric-bar .node{position:absolute; top:22px; width:9px; height:9px; border-radius:50%; background:var(--paper); border:2px solid var(--amber);}
+  .metric-bar .node.start{left:-5px;} .metric-bar .node.end{right:-5px; background:var(--amber);}
+  .metric-bar .val{position:absolute; top:-4px; font-family:'Poppins'; font-weight:600; font-size:19px;}
+  .metric-bar .val.start{left:0;} .metric-bar .val.end{right:0; text-align:right; color:var(--amber-deep);}
+  .metric-bar .cap{position:absolute; top:36px; left:0; right:0; text-align:center; font-size:12.5px; color:var(--ink-soft); letter-spacing:.02em;}
+
+  .chips{margin-top:14px; display:flex; flex-wrap:wrap; gap:10px;}
+  .chip{border:1px solid var(--line); background:var(--paper-card); padding:8px 14px; font-size:13px;}
+  .chip b{font-family:'Poppins'; font-weight:600; color:var(--amber-deep); font-size:14.5px;}
+
+  .fronts{display:flex; flex-wrap:wrap; gap:10px 40px; margin-top:22px; border-top:1px solid var(--line); padding-top:24px;}
+  .front-item{font-size:14px; padding-left:16px; position:relative; flex:1 1 260px;}
+  .front-item::before{content:""; position:absolute; left:0; top:7px; width:6px; height:6px; background:var(--teal); transform:rotate(45deg);}
+
+  /* ---------------- DATA CENTER ---------------- */
+  #datacenter{background:var(--navy); color:var(--white);}
+  #datacenter .shead{border-color:#38414D;}
+  #datacenter .shead .num{color:#9EA8A3;}
+  #datacenter .case-context{color:#B7BDB6;}
+  #datacenter .pae{border-color:#38414D;}
+  #datacenter .pae-col{border-left-color:#2E3846;}
+  #datacenter .pae-col:first-child{border-left-color:var(--amber);}
+  #datacenter .pae-col p{color:#DEE1DA;}
+  #datacenter .chip{background:#212B38; border-color:#38414D; color:#DEE1DA;}
+  #datacenter p.note{color:#B7BDB6; font-size:14px; max-width:70ch; margin-top:28px; line-height:1.7;}
+
+  .status-tag{display:inline-block; font-size:12.5px; letter-spacing:.03em; border:1px solid var(--teal); color:#8FBBB0; padding:6px 14px; margin-bottom:26px;}
+
+  /* ---------------- CONTATO / FOOTER ---------------- */
+  #contato{background:var(--paper-card);}
+  .contact-grid{display:flex; flex-wrap:wrap; border-top:1px solid var(--line); margin-top:38px;}
+  .contact-cell{flex:1 1 240px; border-bottom:1px solid var(--line); padding:24px 20px 24px 0;}
+  .contact-cell .l{font-size:12.5px; color:var(--ink-soft); letter-spacing:.02em;}
+  .contact-cell .v{font-family:'Poppins'; font-size:16px; margin-top:6px;}
+  .contact-cell .v.ph{color:var(--amber-deep); font-style:italic; font-weight:400;}
+  .contact-cell .v a{text-decoration:none; border-bottom:1px solid var(--line); padding-bottom:1px; word-break:break-word;}
+  .contact-cell .v a:hover{color:var(--amber-deep); border-color:var(--amber-deep);}
+
+  footer{padding:26px 0; font-size:12px; color:var(--ink-soft); border-top:1px solid var(--line); text-align:center;}
+
+  /* ---------------- GRUPOS / TELIUM / GALERIA ---------------- */
+  .group-label{font-size:13px; color:var(--amber-deep); font-weight:600; margin:56px 0 0; letter-spacing:.05em;}
+  .group-label:first-of-type{margin-top:0;}
+  #telium{background:var(--paper-card);}
+  #telium .lead{font-size:16px; max-width:64ch; color:var(--ink-soft); line-height:1.75; margin-bottom:8px;}
+  #telium .case + .case{border-color:var(--line);}
+  #telium .pae-col{border-left-color:var(--line);}
+  #telium .pae-col:first-child{border-left-color:var(--amber);}
+  #telium .chip{background:var(--paper);}
+  .gallery{display:grid; grid-template-columns:1fr 1fr; gap:22px; margin-top:30px;}
+  @media(max-width:720px){ .gallery{grid-template-columns:1fr;} }
+  .gallery figure{background:#fff; border:1px solid var(--line); cursor:zoom-in;}
+  .gallery img{width:100%; aspect-ratio:645/400; object-fit:contain; background:var(--paper);}
+  .gallery figcaption{border-top:1px solid var(--line); padding:12px 16px; font-size:13.5px; color:var(--ink-soft); background:var(--paper);}
+  .gallery figcaption b{display:block; font-family:'Poppins'; font-weight:600; font-size:14px; color:var(--ink);}
+  #lightbox{position:fixed; inset:0; background:rgba(23,30,39,.94); display:none; align-items:center; justify-content:center; z-index:100; padding:20px; cursor:zoom-out;}
+  #lightbox img{max-width:100%; max-height:100%; background:#fff;}
+
+
+  /* ---------------- DESTAQUES / DETAILS / MINI ---------------- */
+  #destaques{background:var(--paper-card); padding:72px 0;}
+  .hl-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:18px;}
+  @media(max-width:900px){ .hl-grid{grid-template-columns:1fr 1fr;} }
+  @media(max-width:520px){ .hl-grid{grid-template-columns:1fr;} }
+  .hl{background:var(--paper); border-top:3px solid var(--amber); padding:20px 18px;}
+  .hl-n{font-family:'Poppins'; font-weight:600; font-size:24px; color:var(--amber-deep); line-height:1.2;}
+  .hl-t{font-family:'Poppins'; font-weight:600; font-size:14px; margin-top:6px;}
+  .hl p{font-size:13.5px; color:var(--ink-soft); margin-top:6px; line-height:1.55;}
+  .hl-foot{margin-top:26px; font-size:14.5px; color:var(--ink-soft); border-left:2px solid var(--teal); padding-left:14px; max-width:80ch;}
+  .hl-foot b{color:var(--ink); font-weight:600;}
+  details.more{margin-top:18px;}
+  details.more summary{cursor:pointer; list-style:none; display:inline-flex; align-items:center; gap:8px; font-family:'Poppins'; font-size:13px; font-weight:500; color:var(--teal); padding:6px 0;}
+  details.more summary::-webkit-details-marker{display:none;}
+  details.more summary::before{content:"+"; display:inline-flex; width:18px; height:18px; align-items:center; justify-content:center; border:1px solid var(--teal); font-size:13px; line-height:1;}
+  details.more[open] summary::before{content:"–";}
+  details.more[open] summary{font-size:0;} details.more[open] summary::after{content:"Ocultar detalhes"; font-size:13px;}
+  details.more .pae{margin-top:10px;}
+  .subtxt{font-size:14px; line-height:1.65; margin-top:6px; max-width:80ch;}
+  .case{padding:34px 0;}
+  .mini-grid{display:grid; grid-template-columns:1fr 1fr; gap:18px; margin-top:28px;}
+  @media(max-width:720px){ .mini-grid{grid-template-columns:1fr;} }
+  .mini{background:var(--paper); border-left:2px solid var(--amber); padding:18px 20px;}
+  .mini-t{font-family:'Poppins'; font-weight:600; font-size:15.5px;}
+  .mini p{font-size:14px; color:var(--ink-soft); margin-top:6px; line-height:1.6;}
+  @media print{ details.more > *{display:block!important;} }
+
+  ::selection{background:var(--amber); color:var(--white);}
+  a:focus-visible, button:focus-visible{outline:2px solid var(--amber); outline-offset:2px;}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto;} }
+</style>
+</head>
+<body>
+<nav class="topnav" id="nav">
+<div class="wrap">
+<div class="brand">Paulo Proni</div>
+<ul class="navlinks" id="navlinks">
+<li><a href="#perfil">Perfil</a></li>
+<li><a href="#trajetoria">Trajetória</a></li>
+<li><a href="#cases">Cases</a></li>
+<li><a href="#telium">Projetos Telium</a></li>
+<li><a href="#datacenter">Data Center</a></li>
+<li><a href="#contato">Contato</a></li>
+</ul>
+<button aria-label="Abrir menu" class="nav-toggle" id="navToggle"><span></span><span></span><span></span></button>
+</div>
+</nav>
+<header class="hero">
+<svg class="topo-wrap" preserveaspectratio="xMaxYMin meet" viewbox="0 0 400 700" xmlns="http://www.w3.org/2000/svg">
+<g fill="none" stroke="#3A4552" stroke-width="1">
+<line x1="70" x2="190" y1="40" y2="120"></line>
+<line x1="190" x2="160" y1="120" y2="230"></line>
+<line x1="190" x2="330" y1="120" y2="170"></line>
+<line x1="160" x2="260" y1="230" y2="300"></line>
+<line x1="330" x2="260" y1="170" y2="300"></line>
+<line x1="260" x2="210" y1="300" y2="420"></line>
+<line x1="260" x2="360" y1="300" y2="400"></line>
+<line x1="210" x2="130" y1="420" y2="500"></line>
+<line x1="210" x2="300" y1="420" y2="520"></line>
+<line x1="360" x2="300" y1="400" y2="520"></line>
+<line x1="300" x2="240" y1="520" y2="620"></line>
+</g>
+<g fill="#4A5A64">
+<circle cx="70" cy="40" r="3.5"></circle><circle cx="190" cy="120" r="3.5"></circle><circle cx="160" cy="230" r="3.5"></circle>
+<circle cx="330" cy="170" r="3.5"></circle><circle cx="360" cy="400" r="3.5"></circle><circle cx="130" cy="500" r="3.5"></circle>
+</g>
+<g fill="#B4772A">
+<circle cx="260" cy="300" r="5"></circle><circle cx="210" cy="420" r="5"></circle><circle cx="300" cy="520" r="5"></circle><circle cx="240" cy="620" r="5"></circle>
+</g>
+</svg>
+<div class="wrap hero-inner">
+<div class="kicker micro">GERÊNCIA DE INFRAESTRUTURA, REDES &amp; SEGURANÇA</div>
+<h1>Paulo Roberto Proni Ribeiro</h1>
+<p class="sub">Portfólio executivo — 18 anos em infraestrutura, redes e segurança, com foco em posições de Gerência e Coordenação de TI.</p>
+<div class="current-tag">
+      Atualmente <b>Head de Infraestrutura, Redes e Banco de Dados</b><br/>
+      EmDia | Grupo Santander — desde mar/2024
+    </div>
+<div class="stat-row">
+<div class="stat-cell"><div class="n">18 anos</div><div class="l micro">DE TRAJETÓRIA EM TI, INFRAESTRUTURA E REDES</div></div>
+<div class="stat-cell"><div class="n">R$ 4,8M</div><div class="l micro">ORÇAMENTO ANUAL SOB GESTÃO DIRETA</div></div>
+<div class="stat-cell"><div class="n">2.000</div><div class="l micro">USUÁRIOS ATENDIDOS EM 5 SITES</div></div>
+</div>
+</div>
+</header>
+<section id="destaques">
+<div class="wrap">
+<div class="shead"><span class="num micro">EM 30 SEGUNDOS</span><h2>Destaques</h2></div>
+<div class="hl-grid">
+<div class="hl"><div class="hl-n">75% → 99%</div><div class="hl-t">Estabilidade de rede</div><p>SD-WAN interligando 5 sites, zerando a indisponibilidade mensal e gerando R$ 37 mil de economia.</p></div>
+<div class="hl"><div class="hl-n">2h → 30min</div><div class="hl-t">MTTR</div><p>Migração de fornecedor com Disaster Recovery: 98% de estabilidade nos serviços críticos.</p></div>
+<div class="hl"><div class="hl-n">≥ 800</div><div class="hl-t">Rating BitSight</div><p>Por mais de 7 meses seguidos, com o Programa de Segurança, Risco e Continuidade em 9 frentes.</p></div>
+<div class="hl"><div class="hl-n">-25%</div><div class="hl-t">Custos com fornecedores</div><p>Renegociação de contratos, com SLA médio de atendimento de 95%.</p></div>
+</div>
+<div class="hl-foot">Também: implantação da <b>Gestão de Mudanças</b>, <b>Líder de Crise Alternativo</b> no PCN e <b>8 anos de Data Center</b> na Telium Networks como Arquiteto de Soluções e Head da prática Microsoft.</div>
+</div>
+</section><section id="perfil">
+<div class="wrap">
+<div class="shead"><span class="num micro">01</span><h2>Perfil profissional</h2></div>
+<p class="intro"><span class="drop">Executivo de tecnologia</span> com 18 anos de atuação em infraestrutura, redes, segurança e banco de dados, hoje à frente da área de Infraestrutura, Redes e Banco de Dados na EmDia | Grupo Santander. Responde pelo orçamento anual da área, por uma operação distribuída em 5 sites e por um time direto e estendido, participando das definições de estratégia e investimento junto à diretoria e ao CTO. Construiu a carreira passando por arquitetura de soluções, prática Microsoft e SRE, com histórico de redução de custos, ganho de estabilidade operacional e elevação de maturidade em segurança e continuidade de negócio.</p>
+<div class="scope-grid">
+<div class="scope-cell"><div class="n">2.000</div><div class="l micro">USUÁRIOS ATENDIDOS</div></div>
+<div class="scope-cell"><div class="n">5</div><div class="l micro">SITES / UNIDADES</div></div>
+<div class="scope-cell"><div class="n">100</div><div class="l micro">SERVIDORES GERENCIADOS</div></div>
+<div class="scope-cell"><div class="n">80 / 10</div><div class="l micro">SWITCHES / FIREWALLS</div></div>
+</div>
+<div class="env-strip">Ambiente principal em cloud privada e on-premises, com experiência prévia em GCP e Kubernetes. Orçamento anual de infraestrutura de R$ 4,8 milhões sob gestão direta.</div>
+<div class="blocks">
+<div class="block">
+<h3><span class="node-mark"></span>Equipe e governança</h3>
+<p>Lidera 7 profissionais diretos — 5 analistas de infraestrutura e redes e 2 de banco de dados — além de fornecedor dedicado (Wevy) com 3 analistas em regime 24x7. Participa diretamente das reuniões com diretoria e CTO para definição de estratégia e investimentos em tecnologia. Implantou a Gestão de Mudanças na empresa e atua como Líder de Crise Alternativo no Plano de Continuidade de Negócios.</p>
+</div>
+<div class="block">
+<h3><span class="node-mark"></span>Resultado recorrente</h3>
+<p>Redução de 25% em custos via renegociação com fornecedores; sustentação de SLA médio de atendimento de infraestrutura e redes em 95%, com pico de 100% em determinados meses.</p>
+</div>
+<div class="block">
+<h3><span class="node-mark"></span>Formação e idiomas</h3>
+<p>MBA em Project Management (Anhembi Morumbi). Português nativo; inglês para leitura de documentação técnica.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="trajetoria">
+<div class="wrap">
+<div class="shead"><span class="num micro">02</span><h2>Trajetória profissional</h2></div>
+<div class="tl">
+<div class="tl-item">
+<div class="period micro">2008 — 2011</div>
+<div class="org">SONDA Brasil</div>
+<div class="role">Analista Júnior de Infraestrutura</div>
+</div>
+<div class="tl-item">
+<div class="period micro">2011 — 2013</div>
+<div class="org">Grupo Cimcorp</div>
+<div class="role">Analista Pleno de Infraestrutura</div>
+</div>
+<div class="tl-item">
+<div class="period micro">2013 — 2021</div>
+<div class="org">Telium Networks</div>
+<div class="role">Arquiteto de Soluções — Head da prática Microsoft</div>
+</div>
+<div class="tl-item">
+<div class="period micro">2021 — 2024</div>
+<div class="org">Unico IDTech</div>
+<div class="role">SRE — Site Reliability Engineer</div>
+</div>
+<div class="tl-item current">
+<div class="period micro">2024 — ATUAL</div>
+<div class="org">EmDia | Grupo Santander</div>
+<div class="role">Head de Infraestrutura, Redes e Banco de Dados</div>
+</div>
+</div>
+<div class="edu-row">
+<div class="edu-item"><div class="deg">MBA em Project Management</div><div class="inst">Universidade Anhembi Morumbi</div><div class="per micro">2017 — 2018</div></div>
+<div class="edu-item"><div class="deg">Tecnólogo em Gestão de Redes</div><div class="inst">UNINOVE</div><div class="per micro">2002 — 2003</div></div>
+<div class="edu-item"><div class="deg">Técnico em Processamento de Dados</div><div class="inst">Escola Técnica Santa Izildinha</div><div class="per micro">1999 — 2001</div></div>
+</div>
+</div>
+</section>
+<section id="cases">
+<div class="wrap">
+<div class="shead"><span class="num micro">03</span><h2>Cases — EmDia | Grupo Santander</h2></div>
+<div class="group-label micro">INFRAESTRUTURA E REDES</div>
+<div class="case">
+<div class="case-title">SD-WAN Multisite</div>
+<div class="case-context">Interligação de 5 sites via roteamento em nuvem</div>
+
+<div class="metric-bar">
+<div class="val start">80%</div><div class="val end">0%</div>
+<div class="node start"></div><div class="node end"></div><div class="track"></div>
+<div class="cap micro">INDISPONIBILIDADE MENSAL</div>
+</div>
+<div class="chips">
+<span class="chip"><b>75% → 99%</b> estabilidade</span>
+<span class="chip"><b>R$ 37 mil</b> economia gerada</span>
+</div>
+<details class="more"><summary>Ver detalhes</summary><div class="pae">
+<div class="pae-col"><div class="lab micro">PROBLEMA</div><p>Indisponibilidade mensal elevada e instabilidade de rede impactando a operação distribuída entre escritórios.</p></div>
+<div class="pae-col"><div class="lab micro">AÇÃO</div><p>Implantação de arquitetura SD-WAN com roteamento em nuvem, interligando os 5 escritórios da operação.</p></div>
+<div class="pae-col"><div class="lab micro">RESULTADO</div><p>Indisponibilidade praticamente eliminada e estabilidade elevada a patamar quase pleno, com economia direta de custos.</p></div>
+</div></details></div>
+<div class="case">
+<div class="case-title">Refresh de Switches</div>
+<div class="case-context">Renovação completa do parque de switches</div>
+
+<div class="metric-bar">
+<div class="val start">60%</div><div class="val end">95%</div>
+<div class="node start"></div><div class="node end"></div><div class="track"></div>
+<div class="cap micro">ESTABILIDADE / ALTA DISPONIBILIDADE</div>
+</div>
+<div class="chips"><span class="chip"><b>100%</b> da obsolescência tecnológica eliminada</span></div>
+<details class="more"><summary>Ver detalhes</summary><div class="pae">
+<div class="pae-col"><div class="lab micro">PROBLEMA</div><p>Parque de switches tecnologicamente obsoleto, comprometendo estabilidade e alta disponibilidade da rede.</p></div>
+<div class="pae-col"><div class="lab micro">AÇÃO</div><p>Planejamento e execução da renovação completa do parque de switches da operação.</p></div>
+<div class="pae-col"><div class="lab micro">RESULTADO</div><p>Eliminação total da obsolescência tecnológica, com ganho consistente de estabilidade e alta disponibilidade.</p></div>
+</div></details></div>
+<div class="case">
+<div class="case-title">Migração de fornecedor (Wevy) + Disaster Recovery</div>
+<div class="case-context">Estruturação de continuidade para serviços críticos</div>
+
+<div class="metric-bar">
+<div class="val start">2h</div><div class="val end">30min</div>
+<div class="node start"></div><div class="node end"></div><div class="track"></div>
+<div class="cap micro">MTTR — TEMPO MÉDIO DE RESPOSTA</div>
+</div>
+<div class="chips">
+<span class="chip"><b>98%</b> estabilidade dos serviços críticos</span>
+<span class="chip"><b>5h → 2h</b> SLO / SLI</span>
+<span class="chip"><b>R$ 35 mil</b> economia com fornecedores</span>
+</div>
+<details class="more"><summary>Ver detalhes</summary><div class="pae">
+<div class="pae-col"><div class="lab micro">PROBLEMA</div><p>Estabilidade insuficiente em serviços críticos e tempo de resposta a incidentes acima do necessário.</p></div>
+<div class="pae-col"><div class="lab micro">AÇÃO</div><p>Migração para o fornecedor Wevy com estruturação de plano de Disaster Recovery para os serviços críticos.</p></div>
+<div class="pae-col"><div class="lab micro">RESULTADO</div><p>Estabilidade elevada, tempo de resposta a incidentes reduzido e economia com racionalização de fornecedores.</p></div>
+</div></details></div>
+<div class="case">
+<div class="case-title">Segmentação de Rede</div>
+<div class="case-context">Isolamento entre redes administrativa e operacional</div>
+
+<details class="more"><summary>Ver detalhes</summary><div class="pae">
+<div class="pae-col"><div class="lab micro">PROBLEMA</div><p>Redes administrativa e operacional sem isolamento adequado, com exposição a acessos indevidos.</p></div>
+<div class="pae-col"><div class="lab micro">AÇÃO</div><p>Segmentação das redes com gestão de GPOs e restrições de acesso personalizadas por cliente.</p></div>
+<div class="pae-col"><div class="lab micro">RESULTADO</div><p>Redução de falhas de rede e de acessos indevidos a dados, com governança de acesso por perfil.</p></div>
+</div></details></div>
+<div class="group-label micro">SEGURANÇA, RISCO E CONTINUIDADE</div>
+<div class="case">
+<div class="case-title">Programa Integrado de Segurança, Risco &amp; Continuidade</div>
+<div class="case-context">Programa liderado internamente, estruturado em 9 frentes de trabalho</div>
+
+<div class="chips" style="margin-top:24px;">
+<span class="chip"><b>≥ 800</b> rating BitSight, por 7+ meses consecutivos</span>
+<span class="chip"><b>≥ 90%</b> compliance de containers (Sysdig)</span>
+<span class="chip"><b>95%</b> cobertura de logs</span>
+</div>
+<details class="more"><summary>Ver detalhes</summary><div class="fronts">
+<div class="front-item">Zero Trust / 802.1X</div>
+<div class="front-item">VPN Site-to-Site com fornecedores</div>
+<div class="front-item">MFA / SSO em aplicações SaaS</div>
+<div class="front-item">NGFW — Firewall de próxima geração (L7)</div>
+<div class="front-item">Migração para RHEL na AWS</div>
+<div class="front-item">Compliance de containers via Sysdig</div>
+<div class="front-item">Rating externo de segurança (BitSight)</div>
+<div class="front-item">Homologação de fornecedores — LGPD</div>
+<div class="front-item">Continuidade de negócio — GCN / BCM</div>
+</div><div class="subproj"><div class="lab micro" style="color:var(--teal);font-weight:600;font-size:13px;margin-top:26px">DESTAQUE · SEGURANÇA HOLÍSTICA DA REDE CORPORATIVA</div><p class="subtxt">Com o time de Infraestrutura, diagnóstico do cenário "borda protegida, interior exposto" (tráfego interno sem barreiras até os controladores de domínio, senha única em texto aberto, LDAP sem criptografia, terceiros no mesmo ambiente e hardware de borda obsoleto). Resultado: roteiro priorizado com soluções sem custo, usando o que a empresa já tinha, e investimentos pontuais, em que um único investimento resolve três pontos críticos.</p><div class="fronts">
+<div class="front-item">Autenticação 802.1X</div>
+<div class="front-item">Proteção dos controladores de domínio</div>
+<div class="front-item">DAI, IP Source Guard e Root Guard</div>
+<div class="front-item">LDAPS nos controladores de domínio</div>
+<div class="front-item">SNMPv3 com autenticação e criptografia</div>
+<div class="front-item">Isolamento de terceiros e atualização de firewalls</div>
+</div></div></details></div>
+
+<div class="case">
+<div class="case-title">Continuidade de Negócios e Apoio a Risco</div>
+<div class="case-context">PCN, Disaster Recovery, BIA, RCA e reporte de vulnerabilidades</div>
+
+<div class="chips">
+<span class="chip"><b>5h35</b> contingência por erro de configuração</span>
+<span class="chip"><b>21h35</b> contingência por dano físico</span>
+</div>
+<details class="more"><summary>Ver detalhes</summary><div class="pae">
+<div class="pae-col"><div class="lab micro">CONTEXTO</div><p>As áreas de Risco precisavam de apoio técnico para estruturar a continuidade de negócios.</p></div>
+<div class="pae-col"><div class="lab micro">AÇÃO</div><p>Apoio no desenvolvimento do PCN, das políticas de recuperação de desastres, da BIA, das análises de causa raiz (RCA) e dos reports de vulnerabilidades.</p></div>
+<div class="pae-col"><div class="lab micro">RESULTADO</div><p>Planos de contingência com papéis, atividades e tempos definidos. Nomeado Líder de Crise Alternativo de Infraestrutura.</p></div>
+</div></details></div>
+<div class="group-label micro">GESTÃO E PESSOAS</div>
+<div class="case">
+<div class="case-title">Implantação da Gestão de Mudanças</div>
+<div class="case-context">De processo inexistente a uma área dedicada</div>
+
+<details class="more"><summary>Ver detalhes</summary><div class="pae">
+<div class="pae-col"><div class="lab micro">PROBLEMA</div><p>A empresa não executava gestão de mudanças. As áreas técnicas atuavam de forma isolada e as demandas chegavam por vários canais.</p></div>
+<div class="pae-col"><div class="lab micro">AÇÃO</div><p>Implantação do processo de Gestão de Mudanças, unificando as áreas técnicas e centralizando as demandas.</p></div>
+<div class="pae-col"><div class="lab micro">RESULTADO</div><p>A iniciativa originou uma área responsável por assumir e documentar as ações recorrentes da empresa, com mais previsibilidade e controle.</p></div>
+</div></details></div>
+<div class="case">
+<div class="case-title">Desenvolvimento de Pessoas</div>
+<div class="case-context">Evolução de carreira e reconhecimento dentro do time</div>
+
+<div class="metric-bar">
+<div class="val start">Júnior</div><div class="val end">Pleno</div>
+<div class="node start"></div><div class="node end"></div><div class="track"></div>
+<div class="cap micro">EVOLUÇÃO DE CARREIRA CONDUZIDA</div>
+</div>
+<div class="chips">
+<span class="chip"><b>&lt; 1 ano</b> de casa — reconhecimento de melhor funcionário de Tecnologia</span>
+</div>
+<details class="more"><summary>Ver detalhes</summary><div class="pae">
+<div class="pae-col"><div class="lab micro">CONTEXTO</div><p>Formação e retenção de talentos técnicos dentro do time de Infraestrutura, Redes e Banco de Dados.</p></div>
+<div class="pae-col"><div class="lab micro">AÇÃO</div><p>Condução do desenvolvimento técnico e de carreira de um analista do time, com mentoria até a promoção, além de acompanhamento na integração de novos membros.</p></div>
+<div class="pae-col"><div class="lab micro">RESULTADO</div><p>Promoção de Júnior para Pleno consolidada; um novo integrante do time recebeu, com menos de 1 ano de casa, o reconhecimento de melhor funcionário da área de Tecnologia.</p></div>
+</div></details></div>
+</div>
+</section>
+<section id="telium">
+<div class="wrap">
+<div class="shead"><span class="num micro">04</span><h2>Projetos — Telium Networks (2013 – 2021)</h2></div>
+<p class="lead">Como Arquiteto de Soluções e Head da prática Microsoft, desenhei e implantei soluções em data center para a operação interna e para clientes, da pré-venda à entrega.</p>
+<div class="mini-grid"><div class="mini"><div class="mini-t">Migração Exchange 2010 → 2013 com Alta Disponibilidade</div><p>Exchange 2010 → 2013 com 2 CAS em NLB, DAG replicada, AD redundante e backup DPM. E-mail sem ponto único de falha, com portal do cliente e website.</p></div><div class="mini"><div class="mini-t">Skype for Business integrado ao Exchange 2013</div><p>Implementação integrada ao Exchange: presença, chat, reuniões, histórico no Outlook e Unified Messaging numa única plataforma.</p></div><div class="mini"><div class="mini-t">Migração SharePoint 2007 → 2013</div><p>Migração de conteúdos, sites e permissões para o 2013, com reestruturação da governança e plataforma com suporte do fabricante.</p></div><div class="mini"><div class="mini-t">Gestão de Licenciamento Microsoft</div><p>Gestão do licenciamento, atendimento a auditorias, compras corporativas e dimensionamento de licenças nos projetos de clientes.</p></div></div>
+
+
+
+<div class="case" style="border-top:none;padding-top:40px">
+<div class="case-title">Arquitetura de Soluções para Clientes</div>
+<div class="case-context">Ambientes hospedados no Data Center Telium, desenhados sob medida</div>
+
+<details class="more"><summary>Ver detalhes</summary><div class="pae">
+<div class="pae-col"><div class="lab micro">ESCOPO</div><p>Desenho de topologia, dimensionamento de hardware e licenciamento, e alta disponibilidade para clientes de diferentes segmentos.</p></div>
+<div class="pae-col"><div class="lab micro">TECNOLOGIAS</div><p>Hyper-V, vSphere, firewalls Fortinet em HA, pfSense, NLB, SQL Server, DPM, VPN site-to-site e MPLS.</p></div>
+<div class="pae-col"><div class="lab micro">EXEMPLO</div><p>Especificação de hosts Dell PowerEdge R640 e storage PowerVault ME4024 (RAID 6, SSD + SAS), com métricas de licenciamento, para projeto de cliente.</p></div>
+</div></details><div class="gallery">
+<figure><img alt="Arquitetura Exchange 2013 com CAS, DAG e Active Directory" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NDUgNDAwIiBmb250LWZhbWlseT0iUG9wcGlucyxTZWdvZSBVSSxBcmlhbCxzYW5zLXNlcmlmIj4KPHJlY3Qgd2lkdGg9IjY0NSIgaGVpZ2h0PSI0MDAiIGZpbGw9IiNGNEY0RjAiLz4KPHRleHQgeD0iMzIyLjUiIHk9IjMwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE2IiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjMTcxRTI3Ij5FeGNoYW5nZSAyMDEzIMK3IEFsdGEgRGlzcG9uaWJpbGlkYWRlPC90ZXh0Pgo8cmVjdCB4PSIyMCIgeT0iNTAiIHdpZHRoPSIxMjAiIGhlaWdodD0iMzMwIiByeD0iMTAiIGZpbGw9IiNFQUVCRTQiIHN0cm9rZT0iIzlBQTM5QyIvPjx0ZXh0IHg9IjMyIiB5PSI3MCIgZm9udC1zaXplPSIxMSIgZm9udC13ZWlnaHQ9IjYwMCIgbGV0dGVyLXNwYWNpbmc9IjEiIGZpbGw9IiM1MjVCNTciPkFDRVNTTzwvdGV4dD48cmVjdCB4PSIzMiIgeT0iODAiIHdpZHRoPSIxMDAiIGhlaWdodD0iNDAiIHJ4PSI2IiBmaWxsPSIjRkZGRkZGIiBzdHJva2U9IiM2QjdBODYiIHN0cm9rZS13aWR0aD0iMS40Ii8+PHJlY3QgeD0iMzgiIHk9IjkzLjAiIHdpZHRoPSIxNiIgaGVpZ2h0PSIxMSIgcng9IjEuNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNkI3QTg2IiBzdHJva2Utd2lkdGg9IjEuNiIvPjxsaW5lIHgxPSIzNiIgeTE9IjEwNy4wIiB4Mj0iNTYiIHkyPSIxMDcuMCIgc3Ryb2tlPSIjNkI3QTg2IiBzdHJva2Utd2lkdGg9IjEuNiIvPjx0ZXh0IHg9IjU5IiB5PSIxMDQuMCIgZm9udC1zaXplPSIxMC41IiBmb250LXdlaWdodD0iNTAwIiBmaWxsPSIjMTcxRTI3Ij5PdXRsb29rPC90ZXh0PjxyZWN0IHg9IjMyIiB5PSIxMzYiIHdpZHRoPSIxMDAiIGhlaWdodD0iNDAiIHJ4PSI2IiBmaWxsPSIjRkZGRkZGIiBzdHJva2U9IiM2QjdBODYiIHN0cm9rZS13aWR0aD0iMS40Ii8+PHJlY3QgeD0iMzgiIHk9IjE0OS4wIiB3aWR0aD0iMTYiIGhlaWdodD0iMTEiIHJ4PSIxLjUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzZCN0E4NiIgc3Ryb2tlLXdpZHRoPSIxLjYiLz48bGluZSB4MT0iMzYiIHkxPSIxNjMuMCIgeDI9IjU2IiB5Mj0iMTYzLjAiIHN0cm9rZT0iIzZCN0E4NiIgc3Ryb2tlLXdpZHRoPSIxLjYiLz48dGV4dCB4PSI1OSIgeT0iMTYwLjAiIGZvbnQtc2l6ZT0iMTAuNSIgZm9udC13ZWlnaHQ9IjUwMCIgZmlsbD0iIzE3MUUyNyI+V2ViIC8gT1dBPC90ZXh0PjxyZWN0IHg9IjMyIiB5PSIxOTIiIHdpZHRoPSIxMDAiIGhlaWdodD0iNDAiIHJ4PSI2IiBmaWxsPSIjRkZGRkZGIiBzdHJva2U9IiM2QjdBODYiIHN0cm9rZS13aWR0aD0iMS40Ii8+PHJlY3QgeD0iMzgiIHk9IjIwNS4wIiB3aWR0aD0iMTYiIGhlaWdodD0iMTEiIHJ4PSIxLjUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzZCN0E4NiIgc3Ryb2tlLXdpZHRoPSIxLjYiLz48bGluZSB4MT0iMzYiIHkxPSIyMTkuMCIgeDI9IjU2IiB5Mj0iMjE5LjAiIHN0cm9rZT0iIzZCN0E4NiIgc3Ryb2tlLXdpZHRoPSIxLjYiLz48dGV4dCB4PSI1OSIgeT0iMjE2LjAiIGZvbnQtc2l6ZT0iMTAuNSIgZm9udC13ZWlnaHQ9IjUwMCIgZmlsbD0iIzE3MUUyNyI+TW9iaWxlPC90ZXh0PjxyZWN0IHg9IjMyIiB5PSIyNDgiIHdpZHRoPSIxMDAiIGhlaWdodD0iNDAiIHJ4PSI2IiBmaWxsPSIjRkZGRkZGIiBzdHJva2U9IiM2QjdBODYiIHN0cm9rZS13aWR0aD0iMS40Ii8+PHJlY3QgeD0iMzgiIHk9IjI2MS4wIiB3aWR0aD0iMTYiIGhlaWdodD0iMTEiIHJ4PSIxLjUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzZCN0E4NiIgc3Ryb2tlLXdpZHRoPSIxLjYiLz48bGluZSB4MT0iMzYiIHkxPSIyNzUuMCIgeDI9IjU2IiB5Mj0iMjc1LjAiIHN0cm9rZT0iIzZCN0E4NiIgc3Ryb2tlLXdpZHRoPSIxLjYiLz48dGV4dCB4PSI1OSIgeT0iMjcyLjAiIGZvbnQtc2l6ZT0iMTAuNSIgZm9udC13ZWlnaHQ9IjUwMCIgZmlsbD0iIzE3MUUyNyI+U01UUCAvIElNQVA8L3RleHQ+PHJlY3QgeD0iMzIiIHk9IjMwNCIgd2lkdGg9IjEwMCIgaGVpZ2h0PSI0MCIgcng9IjYiIGZpbGw9IiNGRkZGRkYiIHN0cm9rZT0iIzZCN0E4NiIgc3Ryb2tlLXdpZHRoPSIxLjQiLz48cmVjdCB4PSIzOCIgeT0iMzE3LjAiIHdpZHRoPSIxNiIgaGVpZ2h0PSIxMSIgcng9IjEuNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNkI3QTg2IiBzdHJva2Utd2lkdGg9IjEuNiIvPjxsaW5lIHgxPSIzNiIgeTE9IjMzMS4wIiB4Mj0iNTYiIHkyPSIzMzEuMCIgc3Ryb2tlPSIjNkI3QTg2IiBzdHJva2Utd2lkdGg9IjEuNiIvPjx0ZXh0IHg9IjU5IiB5PSIzMjguMCIgZm9udC1zaXplPSIxMC41IiBmb250LXdlaWdodD0iNTAwIiBmaWxsPSIjMTcxRTI3Ij5BbnRpLXNwYW08L3RleHQ+PHJlY3QgeD0iMTYwIiB5PSI4MCIgd2lkdGg9IjI2IiBoZWlnaHQ9IjI3MCIgcng9IjUiIGZpbGw9IiNCNDc3MkEiLz48dGV4dCB4PSIxNzMiIHk9IjIyMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMSIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iI2ZmZiIgdHJhbnNmb3JtPSJyb3RhdGUoLTkwIDE3MyAyMTYpIj5GSVJFV0FMTDwvdGV4dD48bGluZSB4MT0iMTMyIiB5MT0iMTAwIiB4Mj0iMTYwIiB5Mj0iMTAwIiBzdHJva2U9IiNCNDc3MkEiIHN0cm9rZS13aWR0aD0iMS42Ii8+PGxpbmUgeDE9IjEzMiIgeTE9IjE1NiIgeDI9IjE2MCIgeTI9IjE1NiIgc3Ryb2tlPSIjQjQ3NzJBIiBzdHJva2Utd2lkdGg9IjEuNiIvPjxsaW5lIHgxPSIxMzIiIHkxPSIyMTIiIHgyPSIxNjAiIHkyPSIyMTIiIHN0cm9rZT0iI0I0NzcyQSIgc3Ryb2tlLXdpZHRoPSIxLjYiLz48bGluZSB4MT0iMTMyIiB5MT0iMjY4IiB4Mj0iMTYwIiB5Mj0iMjY4IiBzdHJva2U9IiNCNDc3MkEiIHN0cm9rZS13aWR0aD0iMS42Ii8+PGxpbmUgeDE9IjEzMiIgeTE9IjMyNCIgeDI9IjE2MCIgeTI9IjMyNCIgc3Ryb2tlPSIjQjQ3NzJBIiBzdHJva2Utd2lkdGg9IjEuNiIvPjxyZWN0IHg9IjIwNSIgeT0iNTAiIHdpZHRoPSIxNDAiIGhlaWdodD0iMzMwIiByeD0iMTAiIGZpbGw9IiNFQUVCRTQiIHN0cm9rZT0iIzlBQTM5QyIvPjx0ZXh0IHg9IjIxNyIgeT0iNzAiIGZvbnQtc2l6ZT0iMTEiIGZvbnQtd2VpZ2h0PSI2MDAiIGxldHRlci1zcGFjaW5nPSIxIiBmaWxsPSIjNTI1QjU3Ij5DTElFTlQgQUNDRVNTPC90ZXh0PjxyZWN0IHg9IjIyNSIgeT0iMTEwIiB3aWR0aD0iOTIiIGhlaWdodD0iNDAiIHJ4PSI2IiBmaWxsPSIjRkZGRkZGIiBzdHJva2U9IiMzQTVGNTgiIHN0cm9rZS13aWR0aD0iMS40Ii8+PHJlY3QgeD0iMjMyIiB5PSIxMjEuMCIgd2lkdGg9IjE0IiBoZWlnaHQ9IjE4IiByeD0iMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjM0E1RjU4IiBzdHJva2Utd2lkdGg9IjEuNiIvPjxsaW5lIHgxPSIyMzUiIHkxPSIxMjYuMCIgeDI9IjI0MyIgeTI9IjEyNi4wIiBzdHJva2U9IiMzQTVGNTgiIHN0cm9rZS13aWR0aD0iMS40Ii8+PGxpbmUgeDE9IjIzNSIgeTE9IjEzMS4wIiB4Mj0iMjQzIiB5Mj0iMTMxLjAiIHN0cm9rZT0iIzNBNUY1OCIgc3Ryb2tlLXdpZHRoPSIxLjQiLz48dGV4dCB4PSIyNTIiIHk9IjEzNC4wIiBmb250LXNpemU9IjEwLjUiIGZvbnQtd2VpZ2h0PSI1MDAiIGZpbGw9IiMxNzFFMjciPkNBUy0wMTwvdGV4dD48cmVjdCB4PSIyMjUiIHk9IjI3MCIgd2lkdGg9IjkyIiBoZWlnaHQ9IjQwIiByeD0iNiIgZmlsbD0iI0ZGRkZGRiIgc3Ryb2tlPSIjM0E1RjU4IiBzdHJva2Utd2lkdGg9IjEuNCIvPjxyZWN0IHg9IjIzMiIgeT0iMjgxLjAiIHdpZHRoPSIxNCIgaGVpZ2h0PSIxOCIgcng9IjIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzNBNUY1OCIgc3Ryb2tlLXdpZHRoPSIxLjYiLz48bGluZSB4MT0iMjM1IiB5MT0iMjg2LjAiIHgyPSIyNDMiIHkyPSIyODYuMCIgc3Ryb2tlPSIjM0E1RjU4IiBzdHJva2Utd2lkdGg9IjEuNCIvPjxsaW5lIHgxPSIyMzUiIHkxPSIyOTEuMCIgeDI9IjI0MyIgeTI9IjI5MS4wIiBzdHJva2U9IiMzQTVGNTgiIHN0cm9rZS13aWR0aD0iMS40Ii8+PHRleHQgeD0iMjUyIiB5PSIyOTQuMCIgZm9udC1zaXplPSIxMC41IiBmb250LXdlaWdodD0iNTAwIiBmaWxsPSIjMTcxRTI3Ij5DQVMtMDI8L3RleHQ+PHJlY3QgeD0iMjQzLjAiIHk9IjIwNCIgd2lkdGg9IjU2IiBoZWlnaHQ9IjIyIiByeD0iMTEiIGZpbGw9IiNCNDc3MkEiLz48dGV4dCB4PSIyNzEiIHk9IjIxOSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMC41IiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjZmZmIj5OTEI8L3RleHQ+PGxpbmUgeDE9IjI3MSIgeTE9IjE1MCIgeDI9IjI3MSIgeTI9IjIwNCIgc3Ryb2tlPSIjQjQ3NzJBIiBzdHJva2Utd2lkdGg9IjEuNiIvPjxsaW5lIHgxPSIyNzEiIHkxPSIyMjYiIHgyPSIyNzEiIHkyPSIyNzAiIHN0cm9rZT0iI0I0NzcyQSIgc3Ryb2tlLXdpZHRoPSIxLjYiLz48bGluZSB4MT0iMTg2IiB5MT0iMTMwIiB4Mj0iMjI1IiB5Mj0iMTMwIiBzdHJva2U9IiM5QUEzOUMiIHN0cm9rZS13aWR0aD0iMS42Ii8+PGxpbmUgeDE9IjE4NiIgeTE9IjI5MCIgeDI9IjIyNSIgeTI9IjI5MCIgc3Ryb2tlPSIjOUFBMzlDIiBzdHJva2Utd2lkdGg9IjEuNiIvPjxyZWN0IHg9IjM2NSIgeT0iNTAiIHdpZHRoPSIxNDAiIGhlaWdodD0iMzMwIiByeD0iMTAiIGZpbGw9IiMxNzFFMjciIHN0cm9rZT0iIzlBQTM5QyIvPjx0ZXh0IHg9IjM3NyIgeT0iNzAiIGZvbnQtc2l6ZT0iMTEiIGZvbnQtd2VpZ2h0PSI2MDAiIGxldHRlci1zcGFjaW5nPSIxIiBmaWxsPSIjRkFGQUY3Ij5EQUc8L3RleHQ+PHJlY3QgeD0iMzg1IiB5PSIxMTAiIHdpZHRoPSI5MiIgaGVpZ2h0PSI0MCIgcng9IjYiIGZpbGw9IiNGRkZGRkYiIHN0cm9rZT0iIzE3MUUyNyIgc3Ryb2tlLXdpZHRoPSIxLjQiLz48ZWxsaXBzZSBjeD0iMzk5IiBjeT0iMTI0LjAiIHJ4PSI3IiByeT0iMyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMTcxRTI3IiBzdHJva2Utd2lkdGg9IjEuNiIvPjxwYXRoIGQ9Ik0zOTIgMTI0LjAgdjExIGE3IDMgMCAwIDAgMTQgMCB2LTExIiBmaWxsPSJub25lIiBzdHJva2U9IiMxNzFFMjciIHN0cm9rZS13aWR0aD0iMS42Ii8+PHRleHQgeD0iNDEyIiB5PSIxMzQuMCIgZm9udC1zaXplPSIxMC41IiBmb250LXdlaWdodD0iNTAwIiBmaWxsPSIjMTcxRTI3Ij5NQlgtQTwvdGV4dD48cmVjdCB4PSIzODUiIHk9IjI3MCIgd2lkdGg9IjkyIiBoZWlnaHQ9IjQwIiByeD0iNiIgZmlsbD0iI0ZGRkZGRiIgc3Ryb2tlPSIjMTcxRTI3IiBzdHJva2Utd2lkdGg9IjEuNCIvPjxlbGxpcHNlIGN4PSIzOTkiIGN5PSIyODQuMCIgcng9IjciIHJ5PSIzIiBmaWxsPSJub25lIiBzdHJva2U9IiMxNzFFMjciIHN0cm9rZS13aWR0aD0iMS42Ii8+PHBhdGggZD0iTTM5MiAyODQuMCB2MTEgYTcgMyAwIDAgMCAxNCAwIHYtMTEiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzE3MUUyNyIgc3Ryb2tlLXdpZHRoPSIxLjYiLz48dGV4dCB4PSI0MTIiIHk9IjI5NC4wIiBmb250LXNpemU9IjEwLjUiIGZvbnQtd2VpZ2h0PSI1MDAiIGZpbGw9IiMxNzFFMjciPk1CWC1CPC90ZXh0PjxyZWN0IHg9IjM4OS4wIiB5PSIyMDQiIHdpZHRoPSI4NCIgaGVpZ2h0PSIyMiIgcng9IjExIiBmaWxsPSIjM0E1RjU4Ii8+PHRleHQgeD0iNDMxIiB5PSIyMTkiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTAuNSIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iI2ZmZiI+UmVwbGljYcOnw6NvPC90ZXh0PjxsaW5lIHgxPSI0MzEiIHkxPSIxNTAiIHgyPSI0MzEiIHkyPSIyMDQiIHN0cm9rZT0iIzNBNUY1OCIgc3Ryb2tlLXdpZHRoPSIxLjYiLz48bGluZSB4MT0iNDMxIiB5MT0iMjI2IiB4Mj0iNDMxIiB5Mj0iMjcwIiBzdHJva2U9IiMzQTVGNTgiIHN0cm9rZS13aWR0aD0iMS42Ii8+PGxpbmUgeDE9IjMxNyIgeTE9IjEzMCIgeDI9IjM4NSIgeTI9IjEzMCIgc3Ryb2tlPSIjOUFBMzlDIiBzdHJva2Utd2lkdGg9IjEuNiIvPjxsaW5lIHgxPSIzMTciIHkxPSIxMzAiIHgyPSIzODUiIHkyPSIyOTAiIHN0cm9rZT0iIzlBQTM5QyIgc3Ryb2tlLXdpZHRoPSIxLjYiLz48bGluZSB4MT0iMzE3IiB5MT0iMjkwIiB4Mj0iMzg1IiB5Mj0iMTMwIiBzdHJva2U9IiM5QUEzOUMiIHN0cm9rZS13aWR0aD0iMS42Ii8+PGxpbmUgeDE9IjMxNyIgeTE9IjI5MCIgeDI9IjM4NSIgeTI9IjI5MCIgc3Ryb2tlPSIjOUFBMzlDIiBzdHJva2Utd2lkdGg9IjEuNiIvPjxyZWN0IHg9IjUyNSIgeT0iNTAiIHdpZHRoPSIxMDAiIGhlaWdodD0iMzMwIiByeD0iMTAiIGZpbGw9IiNFQUVCRTQiIHN0cm9rZT0iIzlBQTM5QyIvPjx0ZXh0IHg9IjUzNyIgeT0iNzAiIGZvbnQtc2l6ZT0iMTEiIGZvbnQtd2VpZ2h0PSI2MDAiIGxldHRlci1zcGFjaW5nPSIxIiBmaWxsPSIjNTI1QjU3Ij5BRCAvIEJBQ0tVUDwvdGV4dD48cmVjdCB4PSI1MzMiIHk9Ijk1IiB3aWR0aD0iODQiIGhlaWdodD0iNDAiIHJ4PSI2IiBmaWxsPSIjRkZGRkZGIiBzdHJva2U9IiMzQTVGNTgiIHN0cm9rZS13aWR0aD0iMS40Ii8+PHJlY3QgeD0iNTQwIiB5PSIxMDYuMCIgd2lkdGg9IjE0IiBoZWlnaHQ9IjE4IiByeD0iMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjM0E1RjU4IiBzdHJva2Utd2lkdGg9IjEuNiIvPjxsaW5lIHgxPSI1NDMiIHkxPSIxMTEuMCIgeDI9IjU1MSIgeTI9IjExMS4wIiBzdHJva2U9IiMzQTVGNTgiIHN0cm9rZS13aWR0aD0iMS40Ii8+PGxpbmUgeDE9IjU0MyIgeTE9IjExNi4wIiB4Mj0iNTUxIiB5Mj0iMTE2LjAiIHN0cm9rZT0iIzNBNUY1OCIgc3Ryb2tlLXdpZHRoPSIxLjQiLz48dGV4dCB4PSI1NjAiIHk9IjExOS4wIiBmb250LXNpemU9IjEwLjUiIGZvbnQtd2VpZ2h0PSI1MDAiIGZpbGw9IiMxNzFFMjciPkFELTAxPC90ZXh0PjxyZWN0IHg9IjUzMyIgeT0iMTY1IiB3aWR0aD0iODQiIGhlaWdodD0iNDAiIHJ4PSI2IiBmaWxsPSIjRkZGRkZGIiBzdHJva2U9IiMzQTVGNTgiIHN0cm9rZS13aWR0aD0iMS40Ii8+PHJlY3QgeD0iNTQwIiB5PSIxNzYuMCIgd2lkdGg9IjE0IiBoZWlnaHQ9IjE4IiByeD0iMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjM0E1RjU4IiBzdHJva2Utd2lkdGg9IjEuNiIvPjxsaW5lIHgxPSI1NDMiIHkxPSIxODEuMCIgeDI9IjU1MSIgeTI9IjE4MS4wIiBzdHJva2U9IiMzQTVGNTgiIHN0cm9rZS13aWR0aD0iMS40Ii8+PGxpbmUgeDE9IjU0MyIgeTE9IjE4Ni4wIiB4Mj0iNTUxIiB5Mj0iMTg2LjAiIHN0cm9rZT0iIzNBNUY1OCIgc3Ryb2tlLXdpZHRoPSIxLjQiLz48dGV4dCB4PSI1NjAiIHk9IjE4OS4wIiBmb250LXNpemU9IjEwLjUiIGZvbnQtd2VpZ2h0PSI1MDAiIGZpbGw9IiMxNzFFMjciPkFELTAyPC90ZXh0PjxyZWN0IHg9IjUzMyIgeT0iMjc1IiB3aWR0aD0iODQiIGhlaWdodD0iNDAiIHJ4PSI2IiBmaWxsPSIjRkZGRkZGIiBzdHJva2U9IiMxNzFFMjciIHN0cm9rZS13aWR0aD0iMS40Ii8+PGVsbGlwc2UgY3g9IjU0NyIgY3k9IjI4OS4wIiByeD0iNyIgcnk9IjMiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzE3MUUyNyIgc3Ryb2tlLXdpZHRoPSIxLjYiLz48cGF0aCBkPSJNNTQwIDI4OS4wIHYxMSBhNyAzIDAgMCAwIDE0IDAgdi0xMSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMTcxRTI3IiBzdHJva2Utd2lkdGg9IjEuNiIvPjx0ZXh0IHg9IjU2MCIgeT0iMjk5LjAiIGZvbnQtc2l6ZT0iMTAuNSIgZm9udC13ZWlnaHQ9IjUwMCIgZmlsbD0iIzE3MUUyNyI+QmFja3VwPC90ZXh0PjxsaW5lIHgxPSI0NzciIHkxPSIxMzAiIHgyPSI1MzMiIHkyPSIxMTUiIHN0cm9rZT0iIzlBQTM5QyIgc3Ryb2tlLXdpZHRoPSIxLjYiLz48bGluZSB4MT0iNDc3IiB5MT0iMTMwIiB4Mj0iNTMzIiB5Mj0iMTg1IiBzdHJva2U9IiM5QUEzOUMiIHN0cm9rZS13aWR0aD0iMS42Ii8+PGxpbmUgeDE9IjQ3NyIgeTE9IjI5MCIgeDI9IjUzMyIgeTI9IjExNSIgc3Ryb2tlPSIjOUFBMzlDIiBzdHJva2Utd2lkdGg9IjEuNiIvPjxsaW5lIHgxPSI0NzciIHkxPSIyOTAiIHgyPSI1MzMiIHkyPSIxODUiIHN0cm9rZT0iIzlBQTM5QyIgc3Ryb2tlLXdpZHRoPSIxLjYiLz48bGluZSB4MT0iNDc3IiB5MT0iMzAwIiB4Mj0iNTMzIiB5Mj0iMjk1IiBzdHJva2U9IiMzQTVGNTgiIHN0cm9rZS13aWR0aD0iMS42IiBzdHJva2UtZGFzaGFycmF5PSI1IDQiLz48L3N2Zz4="/><figcaption><b>Exchange 2013</b>CAS em NLB, DAG com replicação e AD redundante</figcaption></figure>
+<figure><img alt="Estrutura Windows multissite" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NDUgNDAwIiBmb250LWZhbWlseT0iUG9wcGlucyxTZWdvZSBVSSxBcmlhbCxzYW5zLXNlcmlmIj4KPHJlY3Qgd2lkdGg9IjY0NSIgaGVpZ2h0PSI0MDAiIGZpbGw9IiNGNEY0RjAiLz4KPHRleHQgeD0iMzIyLjUiIHk9IjMwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE2IiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjMTcxRTI3Ij5Fc3RydXR1cmEgV2luZG93cyBNdWx0aXNzaXRlPC90ZXh0Pgo8cmVjdCB4PSIyMCIgeT0iNTAiIHdpZHRoPSIxODAiIGhlaWdodD0iMzMwIiByeD0iMTAiIGZpbGw9IiNFQUVCRTQiIHN0cm9rZT0iIzlBQTM5QyIvPjx0ZXh0IHg9IjMyIiB5PSI3MCIgZm9udC1zaXplPSIxMSIgZm9udC13ZWlnaHQ9IjYwMCIgbGV0dGVyLXNwYWNpbmc9IjEiIGZpbGw9IiM1MjVCNTciPlNJVEUgQTwvdGV4dD48cmVjdCB4PSIzMCIgeT0iODAiIHdpZHRoPSI3OCIgaGVpZ2h0PSI0MCIgcng9IjYiIGZpbGw9IiNGRkZGRkYiIHN0cm9rZT0iIzNBNUY1OCIgc3Ryb2tlLXdpZHRoPSIxLjQiLz48cmVjdCB4PSIzNyIgeT0iOTEuMCIgd2lkdGg9IjE0IiBoZWlnaHQ9IjE4IiByeD0iMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjM0E1RjU4IiBzdHJva2Utd2lkdGg9IjEuNiIvPjxsaW5lIHgxPSI0MCIgeTE9Ijk2LjAiIHgyPSI0OCIgeTI9Ijk2LjAiIHN0cm9rZT0iIzNBNUY1OCIgc3Ryb2tlLXdpZHRoPSIxLjQiLz48bGluZSB4MT0iNDAiIHkxPSIxMDEuMCIgeDI9IjQ4IiB5Mj0iMTAxLjAiIHN0cm9rZT0iIzNBNUY1OCIgc3Ryb2tlLXdpZHRoPSIxLjQiLz48dGV4dCB4PSI1NyIgeT0iMTA0LjAiIGZvbnQtc2l6ZT0iMTAuNSIgZm9udC13ZWlnaHQ9IjUwMCIgZmlsbD0iIzE3MUUyNyI+SFYtMDE8L3RleHQ+PHJlY3QgeD0iMTE0IiB5PSI4MCIgd2lkdGg9Ijc4IiBoZWlnaHQ9IjQwIiByeD0iNiIgZmlsbD0iI0ZGRkZGRiIgc3Ryb2tlPSIjM0E1RjU4IiBzdHJva2Utd2lkdGg9IjEuNCIvPjxyZWN0IHg9IjEyMSIgeT0iOTEuMCIgd2lkdGg9IjE0IiBoZWlnaHQ9IjE4IiByeD0iMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjM0E1RjU4IiBzdHJva2Utd2lkdGg9IjEuNiIvPjxsaW5lIHgxPSIxMjQiIHkxPSI5Ni4wIiB4Mj0iMTMyIiB5Mj0iOTYuMCIgc3Ryb2tlPSIjM0E1RjU4IiBzdHJva2Utd2lkdGg9IjEuNCIvPjxsaW5lIHgxPSIxMjQiIHkxPSIxMDEuMCIgeDI9IjEzMiIgeTI9IjEwMS4wIiBzdHJva2U9IiMzQTVGNTgiIHN0cm9rZS13aWR0aD0iMS40Ii8+PHRleHQgeD0iMTQxIiB5PSIxMDQuMCIgZm9udC1zaXplPSIxMC41IiBmb250LXdlaWdodD0iNTAwIiBmaWxsPSIjMTcxRTI3Ij5IVi0wMjwvdGV4dD48bGluZSB4MT0iMTA4IiB5MT0iMTAwIiB4Mj0iMTE0IiB5Mj0iMTAwIiBzdHJva2U9IiMzQTVGNTgiIHN0cm9rZS13aWR0aD0iMS42Ii8+PHJlY3QgeD0iMzAiIHk9IjE1MCIgd2lkdGg9Ijc4IiBoZWlnaHQ9IjQwIiByeD0iNiIgZmlsbD0iI0ZGRkZGRiIgc3Ryb2tlPSIjM0E1RjU4IiBzdHJva2Utd2lkdGg9IjEuNCIvPjxyZWN0IHg9IjM3IiB5PSIxNjEuMCIgd2lkdGg9IjE0IiBoZWlnaHQ9IjE4IiByeD0iMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjM0E1RjU4IiBzdHJva2Utd2lkdGg9IjEuNiIvPjxsaW5lIHgxPSI0MCIgeTE9IjE2Ni4wIiB4Mj0iNDgiIHkyPSIxNjYuMCIgc3Ryb2tlPSIjM0E1RjU4IiBzdHJva2Utd2lkdGg9IjEuNCIvPjxsaW5lIHgxPSI0MCIgeTE9IjE3MS4wIiB4Mj0iNDgiIHkyPSIxNzEuMCIgc3Ryb2tlPSIjM0E1RjU4IiBzdHJva2Utd2lkdGg9IjEuNCIvPjx0ZXh0IHg9IjU3IiB5PSIxNzQuMCIgZm9udC1zaXplPSIxMC41IiBmb250LXdlaWdodD0iNTAwIiBmaWxsPSIjMTcxRTI3Ij5EQzwvdGV4dD48cmVjdCB4PSIxMTQiIHk9IjE1MCIgd2lkdGg9Ijc4IiBoZWlnaHQ9IjQwIiByeD0iNiIgZmlsbD0iI0ZGRkZGRiIgc3Ryb2tlPSIjM0E1RjU4IiBzdHJva2Utd2lkdGg9IjEuNCIvPjxyZWN0IHg9IjEyMSIgeT0iMTYxLjAiIHdpZHRoPSIxNCIgaGVpZ2h0PSIxOCIgcng9IjIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzNBNUY1OCIgc3Ryb2tlLXdpZHRoPSIxLjYiLz48bGluZSB4MT0iMTI0IiB5MT0iMTY2LjAiIHgyPSIxMzIiIHkyPSIxNjYuMCIgc3Ryb2tlPSIjM0E1RjU4IiBzdHJva2Utd2lkdGg9IjEuNCIvPjxsaW5lIHgxPSIxMjQiIHkxPSIxNzEuMCIgeDI9IjEzMiIgeTI9IjE3MS4wIiBzdHJva2U9IiMzQTVGNTgiIHN0cm9rZS13aWR0aD0iMS40Ii8+PHRleHQgeD0iMTQxIiB5PSIxNzQuMCIgZm9udC1zaXplPSIxMC41IiBmb250LXdlaWdodD0iNTAwIiBmaWxsPSIjMTcxRTI3Ij5BcnF1aXZvczwvdGV4dD48bGluZSB4MT0iNjkiIHkxPSIxMjAiIHgyPSI2OSIgeTI9IjE1MCIgc3Ryb2tlPSIjOUFBMzlDIiBzdHJva2Utd2lkdGg9IjEuNiIvPjxsaW5lIHgxPSIxNTMiIHkxPSIxMjAiIHgyPSIxNTMiIHkyPSIxNTAiIHN0cm9rZT0iIzlBQTM5QyIgc3Ryb2tlLXdpZHRoPSIxLjYiLz48cmVjdCB4PSI2NCIgeT0iMjQwIiB3aWR0aD0iOTIiIGhlaWdodD0iNDAiIHJ4PSI2IiBmaWxsPSIjRkZGRkZGIiBzdHJva2U9IiNCNDc3MkEiIHN0cm9rZS13aWR0aD0iMS40Ii8+PHJlY3QgeD0iNzEiIHk9IjI1My4wIiB3aWR0aD0iMTQiIGhlaWdodD0iMTQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI0I0NzcyQSIgc3Ryb2tlLXdpZHRoPSIxLjYiLz48bGluZSB4MT0iNzEiIHkxPSIyNjAuMCIgeDI9Ijg1IiB5Mj0iMjYwLjAiIHN0cm9rZT0iI0I0NzcyQSIgc3Ryb2tlLXdpZHRoPSIxLjIiLz48bGluZSB4MT0iNzgiIHkxPSIyNTMuMCIgeDI9Ijc4IiB5Mj0iMjYwLjAiIHN0cm9rZT0iI0I0NzcyQSIgc3Ryb2tlLXdpZHRoPSIxLjIiLz48dGV4dCB4PSI5MSIgeT0iMjY0LjAiIGZvbnQtc2l6ZT0iMTAuNSIgZm9udC13ZWlnaHQ9IjUwMCIgZmlsbD0iIzE3MUUyNyI+cGZTZW5zZTwvdGV4dD48cmVjdCB4PSIyMjAiIHk9IjUwIiB3aWR0aD0iMjMwIiBoZWlnaHQ9IjMzMCIgcng9IjEwIiBmaWxsPSIjRUFFQkU0IiBzdHJva2U9IiM5QUEzOUMiLz48dGV4dCB4PSIyMzIiIHk9IjcwIiBmb250LXNpemU9IjExIiBmb250LXdlaWdodD0iNjAwIiBsZXR0ZXItc3BhY2luZz0iMSIgZmlsbD0iIzUyNUI1NyI+U0lURSBCIMK3IFBSSU5DSVBBTDwvdGV4dD48cmVjdCB4PSIyMzIiIHk9IjgwIiB3aWR0aD0iMTAwIiBoZWlnaHQ9IjQwIiByeD0iNiIgZmlsbD0iI0ZGRkZGRiIgc3Ryb2tlPSIjM0E1RjU4IiBzdHJva2Utd2lkdGg9IjEuNCIvPjxyZWN0IHg9IjIzOSIgeT0iOTEuMCIgd2lkdGg9IjE0IiBoZWlnaHQ9IjE4IiByeD0iMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjM0E1RjU4IiBzdHJva2Utd2lkdGg9IjEuNiIvPjxsaW5lIHgxPSIyNDIiIHkxPSI5Ni4wIiB4Mj0iMjUwIiB5Mj0iOTYuMCIgc3Ryb2tlPSIjM0E1RjU4IiBzdHJva2Utd2lkdGg9IjEuNCIvPjxsaW5lIHgxPSIyNDIiIHkxPSIxMDEuMCIgeDI9IjI1MCIgeTI9IjEwMS4wIiBzdHJva2U9IiMzQTVGNTgiIHN0cm9rZS13aWR0aD0iMS40Ii8+PHRleHQgeD0iMjU5IiB5PSIxMDQuMCIgZm9udC1zaXplPSIxMC41IiBmb250LXdlaWdodD0iNTAwIiBmaWxsPSIjMTcxRTI3Ij5IeXBlci1WIDAzPC90ZXh0PjxyZWN0IHg9IjM0MCIgeT0iODAiIHdpZHRoPSIxMDAiIGhlaWdodD0iNDAiIHJ4PSI2IiBmaWxsPSIjRkZGRkZGIiBzdHJva2U9IiMzQTVGNTgiIHN0cm9rZS13aWR0aD0iMS40Ii8+PHJlY3QgeD0iMzQ3IiB5PSI5MS4wIiB3aWR0aD0iMTQiIGhlaWdodD0iMTgiIHJ4PSIyIiBmaWxsPSJub25lIiBzdHJva2U9IiMzQTVGNTgiIHN0cm9rZS13aWR0aD0iMS42Ii8+PGxpbmUgeDE9IjM1MCIgeTE9Ijk2LjAiIHgyPSIzNTgiIHkyPSI5Ni4wIiBzdHJva2U9IiMzQTVGNTgiIHN0cm9rZS13aWR0aD0iMS40Ii8+PGxpbmUgeDE9IjM1MCIgeTE9IjEwMS4wIiB4Mj0iMzU4IiB5Mj0iMTAxLjAiIHN0cm9rZT0iIzNBNUY1OCIgc3Ryb2tlLXdpZHRoPSIxLjQiLz48dGV4dCB4PSIzNjciIHk9IjEwNC4wIiBmb250LXNpemU9IjEwLjUiIGZvbnQtd2VpZ2h0PSI1MDAiIGZpbGw9IiMxNzFFMjciPkh5cGVyLVYgMDQ8L3RleHQ+PHJlY3QgeD0iMjMyIiB5PSIxNDAiIHdpZHRoPSIxMDAiIGhlaWdodD0iNDAiIHJ4PSI2IiBmaWxsPSIjRkZGRkZGIiBzdHJva2U9IiMzQTVGNTgiIHN0cm9rZS13aWR0aD0iMS40Ii8+PHJlY3QgeD0iMjM5IiB5PSIxNTEuMCIgd2lkdGg9IjE0IiBoZWlnaHQ9IjE4IiByeD0iMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjM0E1RjU4IiBzdHJva2Utd2lkdGg9IjEuNiIvPjxsaW5lIHgxPSIyNDIiIHkxPSIxNTYuMCIgeDI9IjI1MCIgeTI9IjE1Ni4wIiBzdHJva2U9IiMzQTVGNTgiIHN0cm9rZS13aWR0aD0iMS40Ii8+PGxpbmUgeDE9IjI0MiIgeTE9IjE2MS4wIiB4Mj0iMjUwIiB5Mj0iMTYxLjAiIHN0cm9rZT0iIzNBNUY1OCIgc3Ryb2tlLXdpZHRoPSIxLjQiLz48dGV4dCB4PSIyNTkiIHk9IjE2NC4wIiBmb250LXNpemU9IjEwLjUiIGZvbnQtd2VpZ2h0PSI1MDAiIGZpbGw9IiMxNzFFMjciPkRDLTAxPC90ZXh0PjxyZWN0IHg9IjM0MCIgeT0iMTQwIiB3aWR0aD0iMTAwIiBoZWlnaHQ9IjQwIiByeD0iNiIgZmlsbD0iI0ZGRkZGRiIgc3Ryb2tlPSIjM0E1RjU4IiBzdHJva2Utd2lkdGg9IjEuNCIvPjxyZWN0IHg9IjM0NyIgeT0iMTUxLjAiIHdpZHRoPSIxNCIgaGVpZ2h0PSIxOCIgcng9IjIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzNBNUY1OCIgc3Ryb2tlLXdpZHRoPSIxLjYiLz48bGluZSB4MT0iMzUwIiB5MT0iMTU2LjAiIHgyPSIzNTgiIHkyPSIxNTYuMCIgc3Ryb2tlPSIjM0E1RjU4IiBzdHJva2Utd2lkdGg9IjEuNCIvPjxsaW5lIHgxPSIzNTAiIHkxPSIxNjEuMCIgeDI9IjM1OCIgeTI9IjE2MS4wIiBzdHJva2U9IiMzQTVGNTgiIHN0cm9rZS13aWR0aD0iMS40Ii8+PHRleHQgeD0iMzY3IiB5PSIxNjQuMCIgZm9udC1zaXplPSIxMC41IiBmb250LXdlaWdodD0iNTAwIiBmaWxsPSIjMTcxRTI3Ij5EQy0wMjwvdGV4dD48cmVjdCB4PSIyMzIiIHk9IjE5MCIgd2lkdGg9IjEwMCIgaGVpZ2h0PSI0MCIgcng9IjYiIGZpbGw9IiNGRkZGRkYiIHN0cm9rZT0iIzNBNUY1OCIgc3Ryb2tlLXdpZHRoPSIxLjQiLz48cmVjdCB4PSIyMzkiIHk9IjIwMS4wIiB3aWR0aD0iMTQiIGhlaWdodD0iMTgiIHJ4PSIyIiBmaWxsPSJub25lIiBzdHJva2U9IiMzQTVGNTgiIHN0cm9rZS13aWR0aD0iMS42Ii8+PGxpbmUgeDE9IjI0MiIgeTE9IjIwNi4wIiB4Mj0iMjUwIiB5Mj0iMjA2LjAiIHN0cm9rZT0iIzNBNUY1OCIgc3Ryb2tlLXdpZHRoPSIxLjQiLz48bGluZSB4MT0iMjQyIiB5MT0iMjExLjAiIHgyPSIyNTAiIHkyPSIyMTEuMCIgc3Ryb2tlPSIjM0E1RjU4IiBzdHJva2Utd2lkdGg9IjEuNCIvPjx0ZXh0IHg9IjI1OSIgeT0iMjE0LjAiIGZvbnQtc2l6ZT0iMTAuNSIgZm9udC13ZWlnaHQ9IjUwMCIgZmlsbD0iIzE3MUUyNyI+RVJQPC90ZXh0PjxyZWN0IHg9IjM0MCIgeT0iMTkwIiB3aWR0aD0iMTAwIiBoZWlnaHQ9IjQwIiByeD0iNiIgZmlsbD0iI0ZGRkZGRiIgc3Ryb2tlPSIjMTcxRTI3IiBzdHJva2Utd2lkdGg9IjEuNCIvPjxlbGxpcHNlIGN4PSIzNTQiIGN5PSIyMDQuMCIgcng9IjciIHJ5PSIzIiBmaWxsPSJub25lIiBzdHJva2U9IiMxNzFFMjciIHN0cm9rZS13aWR0aD0iMS42Ii8+PHBhdGggZD0iTTM0NyAyMDQuMCB2MTEgYTcgMyAwIDAgMCAxNCAwIHYtMTEiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzE3MUUyNyIgc3Ryb2tlLXdpZHRoPSIxLjYiLz48dGV4dCB4PSIzNjciIHk9IjIxNC4wIiBmb250LXNpemU9IjEwLjUiIGZvbnQtd2VpZ2h0PSI1MDAiIGZpbGw9IiMxNzFFMjciPlNRTDwvdGV4dD48cmVjdCB4PSIyMzIiIHk9IjI0MCIgd2lkdGg9IjEwMCIgaGVpZ2h0PSI0MCIgcng9IjYiIGZpbGw9IiNGRkZGRkYiIHN0cm9rZT0iIzNBNUY1OCIgc3Ryb2tlLXdpZHRoPSIxLjQiLz48cmVjdCB4PSIyMzkiIHk9IjI1MS4wIiB3aWR0aD0iMTQiIGhlaWdodD0iMTgiIHJ4PSIyIiBmaWxsPSJub25lIiBzdHJva2U9IiMzQTVGNTgiIHN0cm9rZS13aWR0aD0iMS42Ii8+PGxpbmUgeDE9IjI0MiIgeTE9IjI1Ni4wIiB4Mj0iMjUwIiB5Mj0iMjU2LjAiIHN0cm9rZT0iIzNBNUY1OCIgc3Ryb2tlLXdpZHRoPSIxLjQiLz48bGluZSB4MT0iMjQyIiB5MT0iMjYxLjAiIHgyPSIyNTAiIHkyPSIyNjEuMCIgc3Ryb2tlPSIjM0E1RjU4IiBzdHJva2Utd2lkdGg9IjEuNCIvPjx0ZXh0IHg9IjI1OSIgeT0iMjY0LjAiIGZvbnQtc2l6ZT0iMTAuNSIgZm9udC13ZWlnaHQ9IjUwMCIgZmlsbD0iIzE3MUUyNyI+V2ViPC90ZXh0PjxyZWN0IHg9IjM0MCIgeT0iMjQwIiB3aWR0aD0iMTAwIiBoZWlnaHQ9IjQwIiByeD0iNiIgZmlsbD0iI0ZGRkZGRiIgc3Ryb2tlPSIjMTcxRTI3IiBzdHJva2Utd2lkdGg9IjEuNCIvPjxlbGxpcHNlIGN4PSIzNTQiIGN5PSIyNTQuMCIgcng9IjciIHJ5PSIzIiBmaWxsPSJub25lIiBzdHJva2U9IiMxNzFFMjciIHN0cm9rZS13aWR0aD0iMS42Ii8+PHBhdGggZD0iTTM0NyAyNTQuMCB2MTEgYTcgMyAwIDAgMCAxNCAwIHYtMTEiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzE3MUUyNyIgc3Ryb2tlLXdpZHRoPSIxLjYiLz48dGV4dCB4PSIzNjciIHk9IjI2NC4wIiBmb250LXNpemU9IjEwLjUiIGZvbnQtd2VpZ2h0PSI1MDAiIGZpbGw9IiMxNzFFMjciPkJhY2t1cDwvdGV4dD48bGluZSB4MT0iMjgyIiB5MT0iMTIwIiB4Mj0iMjgyIiB5Mj0iMTQwIiBzdHJva2U9IiM5QUEzOUMiIHN0cm9rZS13aWR0aD0iMS42Ii8+PGxpbmUgeDE9IjM5MCIgeTE9IjEyMCIgeDI9IjM5MCIgeTI9IjE0MCIgc3Ryb2tlPSIjOUFBMzlDIiBzdHJva2Utd2lkdGg9IjEuNiIvPjxyZWN0IHg9IjI4OSIgeT0iMzIwIiB3aWR0aD0iOTIiIGhlaWdodD0iNDAiIHJ4PSI2IiBmaWxsPSIjRkZGRkZGIiBzdHJva2U9IiNCNDc3MkEiIHN0cm9rZS13aWR0aD0iMS40Ii8+PHJlY3QgeD0iMjk2IiB5PSIzMzMuMCIgd2lkdGg9IjE0IiBoZWlnaHQ9IjE0IiBmaWxsPSJub25lIiBzdHJva2U9IiNCNDc3MkEiIHN0cm9rZS13aWR0aD0iMS42Ii8+PGxpbmUgeDE9IjI5NiIgeTE9IjM0MC4wIiB4Mj0iMzEwIiB5Mj0iMzQwLjAiIHN0cm9rZT0iI0I0NzcyQSIgc3Ryb2tlLXdpZHRoPSIxLjIiLz48bGluZSB4MT0iMzAzIiB5MT0iMzMzLjAiIHgyPSIzMDMiIHkyPSIzNDAuMCIgc3Ryb2tlPSIjQjQ3NzJBIiBzdHJva2Utd2lkdGg9IjEuMiIvPjx0ZXh0IHg9IjMxNiIgeT0iMzQ0LjAiIGZvbnQtc2l6ZT0iMTAuNSIgZm9udC13ZWlnaHQ9IjUwMCIgZmlsbD0iIzE3MUUyNyI+cGZTZW5zZTwvdGV4dD48cmVjdCB4PSI0NzAiIHk9IjUwIiB3aWR0aD0iMTU1IiBoZWlnaHQ9IjE1MCIgcng9IjEwIiBmaWxsPSIjRUFFQkU0IiBzdHJva2U9IiM5QUEzOUMiLz48dGV4dCB4PSI0ODIiIHk9IjcwIiBmb250LXNpemU9IjExIiBmb250LXdlaWdodD0iNjAwIiBsZXR0ZXItc3BhY2luZz0iMSIgZmlsbD0iIzUyNUI1NyI+U0lURSBDPC90ZXh0PjxyZWN0IHg9IjQ4MCIgeT0iODAiIHdpZHRoPSIxMzUiIGhlaWdodD0iNDAiIHJ4PSI2IiBmaWxsPSIjRkZGRkZGIiBzdHJva2U9IiMzQTVGNTgiIHN0cm9rZS13aWR0aD0iMS40Ii8+PHJlY3QgeD0iNDg3IiB5PSI5MS4wIiB3aWR0aD0iMTQiIGhlaWdodD0iMTgiIHJ4PSIyIiBmaWxsPSJub25lIiBzdHJva2U9IiMzQTVGNTgiIHN0cm9rZS13aWR0aD0iMS42Ii8+PGxpbmUgeDE9IjQ5MCIgeTE9Ijk2LjAiIHgyPSI0OTgiIHkyPSI5Ni4wIiBzdHJva2U9IiMzQTVGNTgiIHN0cm9rZS13aWR0aD0iMS40Ii8+PGxpbmUgeDE9IjQ5MCIgeTE9IjEwMS4wIiB4Mj0iNDk4IiB5Mj0iMTAxLjAiIHN0cm9rZT0iIzNBNUY1OCIgc3Ryb2tlLXdpZHRoPSIxLjQiLz48dGV4dCB4PSI1MDciIHk9IjEwNC4wIiBmb250LXNpemU9IjEwLjUiIGZvbnQtd2VpZ2h0PSI1MDAiIGZpbGw9IiMxNzFFMjciPkh5cGVyLVY8L3RleHQ+PHJlY3QgeD0iNDgwIiB5PSIxNDAiIHdpZHRoPSIxMzUiIGhlaWdodD0iNDAiIHJ4PSI2IiBmaWxsPSIjRkZGRkZGIiBzdHJva2U9IiMzQTVGNTgiIHN0cm9rZS13aWR0aD0iMS40Ii8+PHJlY3QgeD0iNDg3IiB5PSIxNTEuMCIgd2lkdGg9IjE0IiBoZWlnaHQ9IjE4IiByeD0iMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjM0E1RjU4IiBzdHJva2Utd2lkdGg9IjEuNiIvPjxsaW5lIHgxPSI0OTAiIHkxPSIxNTYuMCIgeDI9IjQ5OCIgeTI9IjE1Ni4wIiBzdHJva2U9IiMzQTVGNTgiIHN0cm9rZS13aWR0aD0iMS40Ii8+PGxpbmUgeDE9IjQ5MCIgeTE9IjE2MS4wIiB4Mj0iNDk4IiB5Mj0iMTYxLjAiIHN0cm9rZT0iIzNBNUY1OCIgc3Ryb2tlLXdpZHRoPSIxLjQiLz48dGV4dCB4PSI1MDciIHk9IjE2NC4wIiBmb250LXNpemU9IjEwLjUiIGZvbnQtd2VpZ2h0PSI1MDAiIGZpbGw9IiMxNzFFMjciPkRDPC90ZXh0PjxsaW5lIHgxPSI1NDciIHkxPSIxMjAiIHgyPSI1NDciIHkyPSIxNDAiIHN0cm9rZT0iIzlBQTM5QyIgc3Ryb2tlLXdpZHRoPSIxLjYiLz48cmVjdCB4PSI0NzAiIHk9IjIxNSIgd2lkdGg9IjE1NSIgaGVpZ2h0PSIxNjUiIHJ4PSIxMCIgZmlsbD0iIzE3MUUyNyIgc3Ryb2tlPSIjOUFBMzlDIi8+PHRleHQgeD0iNDgyIiB5PSIyMzUiIGZvbnQtc2l6ZT0iMTEiIGZvbnQtd2VpZ2h0PSI2MDAiIGxldHRlci1zcGFjaW5nPSIxIiBmaWxsPSIjRkFGQUY3Ij5OVVZFTTwvdGV4dD48cmVjdCB4PSI0ODAiIHk9IjI0NSIgd2lkdGg9IjEzNSIgaGVpZ2h0PSI0MCIgcng9IjYiIGZpbGw9IiNGRkZGRkYiIHN0cm9rZT0iIzNBNUY1OCIgc3Ryb2tlLXdpZHRoPSIxLjQiLz48cmVjdCB4PSI0ODciIHk9IjI1Ni4wIiB3aWR0aD0iMTQiIGhlaWdodD0iMTgiIHJ4PSIyIiBmaWxsPSJub25lIiBzdHJva2U9IiMzQTVGNTgiIHN0cm9rZS13aWR0aD0iMS42Ii8+PGxpbmUgeDE9IjQ5MCIgeTE9IjI2MS4wIiB4Mj0iNDk4IiB5Mj0iMjYxLjAiIHN0cm9rZT0iIzNBNUY1OCIgc3Ryb2tlLXdpZHRoPSIxLjQiLz48bGluZSB4MT0iNDkwIiB5MT0iMjY2LjAiIHgyPSI0OTgiIHkyPSIyNjYuMCIgc3Ryb2tlPSIjM0E1RjU4IiBzdHJva2Utd2lkdGg9IjEuNCIvPjx0ZXh0IHg9IjUwNyIgeT0iMjY5LjAiIGZvbnQtc2l6ZT0iMTAuNSIgZm9udC13ZWlnaHQ9IjUwMCIgZmlsbD0iIzE3MUUyNyI+SG9zdDwvdGV4dD48cmVjdCB4PSI0ODAiIHk9IjI5MCIgd2lkdGg9IjEzNSIgaGVpZ2h0PSI0MCIgcng9IjYiIGZpbGw9IiNGRkZGRkYiIHN0cm9rZT0iIzNBNUY1OCIgc3Ryb2tlLXdpZHRoPSIxLjQiLz48cmVjdCB4PSI0ODciIHk9IjMwMS4wIiB3aWR0aD0iMTQiIGhlaWdodD0iMTgiIHJ4PSIyIiBmaWxsPSJub25lIiBzdHJva2U9IiMzQTVGNTgiIHN0cm9rZS13aWR0aD0iMS42Ii8+PGxpbmUgeDE9IjQ5MCIgeTE9IjMwNi4wIiB4Mj0iNDk4IiB5Mj0iMzA2LjAiIHN0cm9rZT0iIzNBNUY1OCIgc3Ryb2tlLXdpZHRoPSIxLjQiLz48bGluZSB4MT0iNDkwIiB5MT0iMzExLjAiIHgyPSI0OTgiIHkyPSIzMTEuMCIgc3Ryb2tlPSIjM0E1RjU4IiBzdHJva2Utd2lkdGg9IjEuNCIvPjx0ZXh0IHg9IjUwNyIgeT0iMzE0LjAiIGZvbnQtc2l6ZT0iMTAuNSIgZm9udC13ZWlnaHQ9IjUwMCIgZmlsbD0iIzE3MUUyNyI+V2ViPC90ZXh0PjxyZWN0IHg9IjQ4MCIgeT0iMzM1IiB3aWR0aD0iMTM1IiBoZWlnaHQ9IjQwIiByeD0iNiIgZmlsbD0iI0ZGRkZGRiIgc3Ryb2tlPSIjQjQ3NzJBIiBzdHJva2Utd2lkdGg9IjEuNCIvPjxyZWN0IHg9IjQ4NyIgeT0iMzQ4LjAiIHdpZHRoPSIxNCIgaGVpZ2h0PSIxNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjQjQ3NzJBIiBzdHJva2Utd2lkdGg9IjEuNiIvPjxsaW5lIHgxPSI0ODciIHkxPSIzNTUuMCIgeDI9IjUwMSIgeTI9IjM1NS4wIiBzdHJva2U9IiNCNDc3MkEiIHN0cm9rZS13aWR0aD0iMS4yIi8+PGxpbmUgeDE9IjQ5NCIgeTE9IjM0OC4wIiB4Mj0iNDk0IiB5Mj0iMzU1LjAiIHN0cm9rZT0iI0I0NzcyQSIgc3Ryb2tlLXdpZHRoPSIxLjIiLz48dGV4dCB4PSI1MDciIHk9IjM1OS4wIiBmb250LXNpemU9IjEwLjUiIGZvbnQtd2VpZ2h0PSI1MDAiIGZpbGw9IiMxNzFFMjciPnBmU2Vuc2U8L3RleHQ+PGVsbGlwc2UgY3g9IjIxMCIgY3k9IjM1MCIgcng9IjM1LjAiIHJ5PSIyNCIgZmlsbD0iI0ZGRkZGRiIgc3Ryb2tlPSIjMTcxRTI3IiBzdHJva2Utd2lkdGg9IjEuNiIvPjx0ZXh0IHg9IjIxMCIgeT0iMzU0IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEyIiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjMTcxRTI3Ij5WUE48L3RleHQ+PGxpbmUgeDE9IjExMCIgeTE9IjI4MCIgeDI9IjE3NSIgeTI9IjM1MCIgc3Ryb2tlPSIjQjQ3NzJBIiBzdHJva2Utd2lkdGg9IjIiLz48bGluZSB4MT0iMjQ1IiB5MT0iMzUwIiB4Mj0iMjg5IiB5Mj0iMzQwIiBzdHJva2U9IiNCNDc3MkEiIHN0cm9rZS13aWR0aD0iMiIvPjxsaW5lIHgxPSIzODEiIHkxPSIzNDAiIHgyPSI0ODAiIHkyPSIzNTUiIHN0cm9rZT0iI0I0NzcyQSIgc3Ryb2tlLXdpZHRoPSIyIi8+PC9zdmc+"/><figcaption><b>Estrutura Windows multissite</b>POA, SP, RJ e nuvem: Hyper-V, DCs distribuídos, pfSense e DPM</figcaption></figure>
+<figure><img alt="Topologia de cliente do setor de mídia" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NDUgNDAwIiBmb250LWZhbWlseT0iUG9wcGlucyxTZWdvZSBVSSxBcmlhbCxzYW5zLXNlcmlmIj4KPHJlY3Qgd2lkdGg9IjY0NSIgaGVpZ2h0PSI0MDAiIGZpbGw9IiNGNEY0RjAiLz4KPHRleHQgeD0iMzIyLjUiIHk9IjMwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE2IiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjMTcxRTI3Ij5Ib3NwZWRhZ2VtIGNvbSBBbHRhIERpc3BvbmliaWxpZGFkZSBlIFZQTjwvdGV4dD4KPGVsbGlwc2UgY3g9IjQ3MCIgY3k9IjgwIiByeD0iNzAuMCIgcnk9IjI0IiBmaWxsPSIjRkZGRkZGIiBzdHJva2U9IiMxNzFFMjciIHN0cm9rZS13aWR0aD0iMS42Ii8+PHRleHQgeD0iNDcwIiB5PSI4NCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMiIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iIzE3MUUyNyI+SW50ZXJuZXQ8L3RleHQ+PHJlY3QgeD0iMjAiIHk9IjUwIiB3aWR0aD0iMzMwIiBoZWlnaHQ9IjMzMCIgcng9IjEwIiBmaWxsPSIjRUFFQkU0IiBzdHJva2U9IiM5QUEzOUMiLz48dGV4dCB4PSIzMiIgeT0iNzAiIGZvbnQtc2l6ZT0iMTEiIGZvbnQtd2VpZ2h0PSI2MDAiIGxldHRlci1zcGFjaW5nPSIxIiBmaWxsPSIjNTI1QjU3Ij5EQVRBIENFTlRFUjwvdGV4dD48cmVjdCB4PSI1MCIgeT0iODAiIHdpZHRoPSIxMTAiIGhlaWdodD0iNDAiIHJ4PSI2IiBmaWxsPSIjRkZGRkZGIiBzdHJva2U9IiNCNDc3MkEiIHN0cm9rZS13aWR0aD0iMS40Ii8+PHJlY3QgeD0iNTciIHk9IjkzLjAiIHdpZHRoPSIxNCIgaGVpZ2h0PSIxNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjQjQ3NzJBIiBzdHJva2Utd2lkdGg9IjEuNiIvPjxsaW5lIHgxPSI1NyIgeTE9IjEwMC4wIiB4Mj0iNzEiIHkyPSIxMDAuMCIgc3Ryb2tlPSIjQjQ3NzJBIiBzdHJva2Utd2lkdGg9IjEuMiIvPjxsaW5lIHgxPSI2NCIgeTE9IjkzLjAiIHgyPSI2NCIgeTI9IjEwMC4wIiBzdHJva2U9IiNCNDc3MkEiIHN0cm9rZS13aWR0aD0iMS4yIi8+PHRleHQgeD0iNzciIHk9IjEwNC4wIiBmb250LXNpemU9IjEwLjUiIGZvbnQtd2VpZ2h0PSI1MDAiIGZpbGw9IiMxNzFFMjciPkZpcmV3YWxsIEE8L3RleHQ+PHJlY3QgeD0iMjEwIiB5PSI4MCIgd2lkdGg9IjExMCIgaGVpZ2h0PSI0MCIgcng9IjYiIGZpbGw9IiNGRkZGRkYiIHN0cm9rZT0iI0I0NzcyQSIgc3Ryb2tlLXdpZHRoPSIxLjQiLz48cmVjdCB4PSIyMTciIHk9IjkzLjAiIHdpZHRoPSIxNCIgaGVpZ2h0PSIxNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjQjQ3NzJBIiBzdHJva2Utd2lkdGg9IjEuNiIvPjxsaW5lIHgxPSIyMTciIHkxPSIxMDAuMCIgeDI9IjIzMSIgeTI9IjEwMC4wIiBzdHJva2U9IiNCNDc3MkEiIHN0cm9rZS13aWR0aD0iMS4yIi8+PGxpbmUgeDE9IjIyNCIgeTE9IjkzLjAiIHgyPSIyMjQiIHkyPSIxMDAuMCIgc3Ryb2tlPSIjQjQ3NzJBIiBzdHJva2Utd2lkdGg9IjEuMiIvPjx0ZXh0IHg9IjIzNyIgeT0iMTA0LjAiIGZvbnQtc2l6ZT0iMTAuNSIgZm9udC13ZWlnaHQ9IjUwMCIgZmlsbD0iIzE3MUUyNyI+RmlyZXdhbGwgQjwvdGV4dD48cmVjdCB4PSIxNjguMCIgeT0iODkiIHdpZHRoPSIzNCIgaGVpZ2h0PSIyMiIgcng9IjExIiBmaWxsPSIjQjQ3NzJBIi8+PHRleHQgeD0iMTg1IiB5PSIxMDQiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTAuNSIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iI2ZmZiI+SEE8L3RleHQ+PHJlY3QgeD0iMTYwLjAiIHk9IjE0NCIgd2lkdGg9IjUwIiBoZWlnaHQ9IjIyIiByeD0iMTEiIGZpbGw9IiMzQTVGNTgiLz48dGV4dCB4PSIxODUiIHk9IjE1OSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMC41IiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjZmZmIj5OTEI8L3RleHQ+PGxpbmUgeDE9IjEwNSIgeTE9IjEyMCIgeDI9IjE4NSIgeTI9IjE0NCIgc3Ryb2tlPSIjQjQ3NzJBIiBzdHJva2Utd2lkdGg9IjEuNiIvPjxsaW5lIHgxPSIyNjUiIHkxPSIxMjAiIHgyPSIxODUiIHkyPSIxNDQiIHN0cm9rZT0iI0I0NzcyQSIgc3Ryb2tlLXdpZHRoPSIxLjYiLz48cmVjdCB4PSIzMiIgeT0iMTc1IiB3aWR0aD0iMTQ1IiBoZWlnaHQ9Ijk1IiByeD0iMTAiIGZpbGw9IiNFQUVCRTQiIHN0cm9rZT0iIzlBQTM5QyIvPjx0ZXh0IHg9IjQ0IiB5PSIxOTUiIGZvbnQtc2l6ZT0iMTEiIGZvbnQtd2VpZ2h0PSI2MDAiIGxldHRlci1zcGFjaW5nPSIxIiBmaWxsPSIjNTI1QjU3Ij5WTXM8L3RleHQ+PHJlY3QgeD0iMTkzIiB5PSIxNzUiIHdpZHRoPSIxNDUiIGhlaWdodD0iOTUiIHJ4PSIxMCIgZmlsbD0iI0VBRUJFNCIgc3Ryb2tlPSIjOUFBMzlDIi8+PHRleHQgeD0iMjA1IiB5PSIxOTUiIGZvbnQtc2l6ZT0iMTEiIGZvbnQtd2VpZ2h0PSI2MDAiIGxldHRlci1zcGFjaW5nPSIxIiBmaWxsPSIjNTI1QjU3Ij5WTXM8L3RleHQ+PHJlY3QgeD0iNDIiIHk9IjIwNSIgd2lkdGg9IjYwIiBoZWlnaHQ9IjQwIiByeD0iNiIgZmlsbD0iI0ZGRkZGRiIgc3Ryb2tlPSIjM0E1RjU4IiBzdHJva2Utd2lkdGg9IjEuNCIvPjxyZWN0IHg9IjQ5IiB5PSIyMTYuMCIgd2lkdGg9IjE0IiBoZWlnaHQ9IjE4IiByeD0iMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjM0E1RjU4IiBzdHJva2Utd2lkdGg9IjEuNiIvPjxsaW5lIHgxPSI1MiIgeTE9IjIyMS4wIiB4Mj0iNjAiIHkyPSIyMjEuMCIgc3Ryb2tlPSIjM0E1RjU4IiBzdHJva2Utd2lkdGg9IjEuNCIvPjxsaW5lIHgxPSI1MiIgeTE9IjIyNi4wIiB4Mj0iNjAiIHkyPSIyMjYuMCIgc3Ryb2tlPSIjM0E1RjU4IiBzdHJva2Utd2lkdGg9IjEuNCIvPjx0ZXh0IHg9IjY5IiB5PSIyMjkuMCIgZm9udC1zaXplPSIxMC41IiBmb250LXdlaWdodD0iNTAwIiBmaWxsPSIjMTcxRTI3Ij5XZWIgMTwvdGV4dD48cmVjdCB4PSIxMDgiIHk9IjIwNSIgd2lkdGg9IjYwIiBoZWlnaHQ9IjQwIiByeD0iNiIgZmlsbD0iI0ZGRkZGRiIgc3Ryb2tlPSIjM0E1RjU4IiBzdHJva2Utd2lkdGg9IjEuNCIvPjxyZWN0IHg9IjExNSIgeT0iMjE2LjAiIHdpZHRoPSIxNCIgaGVpZ2h0PSIxOCIgcng9IjIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzNBNUY1OCIgc3Ryb2tlLXdpZHRoPSIxLjYiLz48bGluZSB4MT0iMTE4IiB5MT0iMjIxLjAiIHgyPSIxMjYiIHkyPSIyMjEuMCIgc3Ryb2tlPSIjM0E1RjU4IiBzdHJva2Utd2lkdGg9IjEuNCIvPjxsaW5lIHgxPSIxMTgiIHkxPSIyMjYuMCIgeDI9IjEyNiIgeTI9IjIyNi4wIiBzdHJva2U9IiMzQTVGNTgiIHN0cm9rZS13aWR0aD0iMS40Ii8+PHRleHQgeD0iMTM1IiB5PSIyMjkuMCIgZm9udC1zaXplPSIxMC41IiBmb250LXdlaWdodD0iNTAwIiBmaWxsPSIjMTcxRTI3Ij5BRDwvdGV4dD48cmVjdCB4PSIyMDMiIHk9IjIwNSIgd2lkdGg9IjYwIiBoZWlnaHQ9IjQwIiByeD0iNiIgZmlsbD0iI0ZGRkZGRiIgc3Ryb2tlPSIjM0E1RjU4IiBzdHJva2Utd2lkdGg9IjEuNCIvPjxyZWN0IHg9IjIxMCIgeT0iMjE2LjAiIHdpZHRoPSIxNCIgaGVpZ2h0PSIxOCIgcng9IjIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzNBNUY1OCIgc3Ryb2tlLXdpZHRoPSIxLjYiLz48bGluZSB4MT0iMjEzIiB5MT0iMjIxLjAiIHgyPSIyMjEiIHkyPSIyMjEuMCIgc3Ryb2tlPSIjM0E1RjU4IiBzdHJva2Utd2lkdGg9IjEuNCIvPjxsaW5lIHgxPSIyMTMiIHkxPSIyMjYuMCIgeDI9IjIyMSIgeTI9IjIyNi4wIiBzdHJva2U9IiMzQTVGNTgiIHN0cm9rZS13aWR0aD0iMS40Ii8+PHRleHQgeD0iMjMwIiB5PSIyMjkuMCIgZm9udC1zaXplPSIxMC41IiBmb250LXdlaWdodD0iNTAwIiBmaWxsPSIjMTcxRTI3Ij5XZWIgMjwvdGV4dD48cmVjdCB4PSIyNjkiIHk9IjIwNSIgd2lkdGg9IjYwIiBoZWlnaHQ9IjQwIiByeD0iNiIgZmlsbD0iI0ZGRkZGRiIgc3Ryb2tlPSIjM0E1RjU4IiBzdHJva2Utd2lkdGg9IjEuNCIvPjxyZWN0IHg9IjI3NiIgeT0iMjE2LjAiIHdpZHRoPSIxNCIgaGVpZ2h0PSIxOCIgcng9IjIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzNBNUY1OCIgc3Ryb2tlLXdpZHRoPSIxLjYiLz48bGluZSB4MT0iMjc5IiB5MT0iMjIxLjAiIHgyPSIyODciIHkyPSIyMjEuMCIgc3Ryb2tlPSIjM0E1RjU4IiBzdHJva2Utd2lkdGg9IjEuNCIvPjxsaW5lIHgxPSIyNzkiIHkxPSIyMjYuMCIgeDI9IjI4NyIgeTI9IjIyNi4wIiBzdHJva2U9IiMzQTVGNTgiIHN0cm9rZS13aWR0aD0iMS40Ii8+PHRleHQgeD0iMjk2IiB5PSIyMjkuMCIgZm9udC1zaXplPSIxMC41IiBmb250LXdlaWdodD0iNTAwIiBmaWxsPSIjMTcxRTI3Ij5GVFA8L3RleHQ+PGxpbmUgeDE9IjE4NSIgeTE9IjE2NiIgeDI9IjcyIiB5Mj0iMjA1IiBzdHJva2U9IiMzQTVGNTgiIHN0cm9rZS13aWR0aD0iMS42Ii8+PGxpbmUgeDE9IjE4NSIgeTE9IjE2NiIgeDI9IjIzMyIgeTI9IjIwNSIgc3Ryb2tlPSIjM0E1RjU4IiBzdHJva2Utd2lkdGg9IjEuNiIvPjxyZWN0IHg9IjM0IiB5PSIzMDAiIHdpZHRoPSIxMDAiIGhlaWdodD0iNDAiIHJ4PSI2IiBmaWxsPSIjRkZGRkZGIiBzdHJva2U9IiMzQTVGNTgiIHN0cm9rZS13aWR0aD0iMS40Ii8+PHJlY3QgeD0iNDEiIHk9IjMxMS4wIiB3aWR0aD0iMTQiIGhlaWdodD0iMTgiIHJ4PSIyIiBmaWxsPSJub25lIiBzdHJva2U9IiMzQTVGNTgiIHN0cm9rZS13aWR0aD0iMS42Ii8+PGxpbmUgeDE9IjQ0IiB5MT0iMzE2LjAiIHgyPSI1MiIgeTI9IjMxNi4wIiBzdHJva2U9IiMzQTVGNTgiIHN0cm9rZS13aWR0aD0iMS40Ii8+PGxpbmUgeDE9IjQ0IiB5MT0iMzIxLjAiIHgyPSI1MiIgeTI9IjMyMS4wIiBzdHJva2U9IiMzQTVGNTgiIHN0cm9rZS13aWR0aD0iMS40Ii8+PHRleHQgeD0iNjEiIHk9IjMyNC4wIiBmb250LXNpemU9IjEwLjUiIGZvbnQtd2VpZ2h0PSI1MDAiIGZpbGw9IiMxNzFFMjciPlZpcnR1YWxpemHDp8OjbzwvdGV4dD48cmVjdCB4PSIxNDAiIHk9IjMwMCIgd2lkdGg9IjEwMCIgaGVpZ2h0PSI0MCIgcng9IjYiIGZpbGw9IiNGRkZGRkYiIHN0cm9rZT0iIzNBNUY1OCIgc3Ryb2tlLXdpZHRoPSIxLjQiLz48cmVjdCB4PSIxNDciIHk9IjMxMS4wIiB3aWR0aD0iMTQiIGhlaWdodD0iMTgiIHJ4PSIyIiBmaWxsPSJub25lIiBzdHJva2U9IiMzQTVGNTgiIHN0cm9rZS13aWR0aD0iMS42Ii8+PGxpbmUgeDE9IjE1MCIgeTE9IjMxNi4wIiB4Mj0iMTU4IiB5Mj0iMzE2LjAiIHN0cm9rZT0iIzNBNUY1OCIgc3Ryb2tlLXdpZHRoPSIxLjQiLz48bGluZSB4MT0iMTUwIiB5MT0iMzIxLjAiIHgyPSIxNTgiIHkyPSIzMjEuMCIgc3Ryb2tlPSIjM0E1RjU4IiBzdHJva2Utd2lkdGg9IjEuNCIvPjx0ZXh0IHg9IjE2NyIgeT0iMzI0LjAiIGZvbnQtc2l6ZT0iMTAuNSIgZm9udC13ZWlnaHQ9IjUwMCIgZmlsbD0iIzE3MUUyNyI+VmlydHVhbGl6YcOnw6NvPC90ZXh0PjxyZWN0IHg9IjI0NiIgeT0iMzAwIiB3aWR0aD0iOTIiIGhlaWdodD0iNDAiIHJ4PSI2IiBmaWxsPSIjRkZGRkZGIiBzdHJva2U9IiMxNzFFMjciIHN0cm9rZS13aWR0aD0iMS40Ii8+PGVsbGlwc2UgY3g9IjI2MCIgY3k9IjMxNC4wIiByeD0iNyIgcnk9IjMiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzE3MUUyNyIgc3Ryb2tlLXdpZHRoPSIxLjYiLz48cGF0aCBkPSJNMjUzIDMxNC4wIHYxMSBhNyAzIDAgMCAwIDE0IDAgdi0xMSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMTcxRTI3IiBzdHJva2Utd2lkdGg9IjEuNiIvPjx0ZXh0IHg9IjI3MyIgeT0iMzI0LjAiIGZvbnQtc2l6ZT0iMTAuNSIgZm9udC13ZWlnaHQ9IjUwMCIgZmlsbD0iIzE3MUUyNyI+U1FMPC90ZXh0PjxsaW5lIHgxPSI3MiIgeTE9IjI0NSIgeDI9Ijg0IiB5Mj0iMzAwIiBzdHJva2U9IiM5QUEzOUMiIHN0cm9rZS13aWR0aD0iMS42Ii8+PGxpbmUgeDE9IjIzMyIgeTE9IjI0NSIgeDI9IjE5MCIgeTI9IjMwMCIgc3Ryb2tlPSIjOUFBMzlDIiBzdHJva2Utd2lkdGg9IjEuNiIvPjxsaW5lIHgxPSI3MiIgeTE9IjI0NSIgeDI9IjI5MiIgeTI9IjMwMCIgc3Ryb2tlPSIjOUFBMzlDIiBzdHJva2Utd2lkdGg9IjEuNiIgc3Ryb2tlLWRhc2hhcnJheT0iNSA0Ii8+PGxpbmUgeDE9IjIzMyIgeTE9IjI0NSIgeDI9IjI5MiIgeTI9IjMwMCIgc3Ryb2tlPSIjOUFBMzlDIiBzdHJva2Utd2lkdGg9IjEuNiIgc3Ryb2tlLWRhc2hhcnJheT0iNSA0Ii8+PGxpbmUgeDE9IjMyMCIgeTE9IjEwMCIgeDI9IjQwMCIgeTI9Ijg1IiBzdHJva2U9IiNCNDc3MkEiIHN0cm9rZS13aWR0aD0iMiIvPjx0ZXh0IHg9IjMzMCIgeT0iMTI4IiBmb250LXNpemU9IjEwIiBmaWxsPSIjNTI1QjU3Ij5WUE4gc2l0ZS10by1zaXRlPC90ZXh0PjxyZWN0IHg9IjM4MCIgeT0iMTkwIiB3aWR0aD0iMTE1IiBoZWlnaHQ9IjE5MCIgcng9IjEwIiBmaWxsPSIjRUFFQkU0IiBzdHJva2U9IiM5QUEzOUMiLz48dGV4dCB4PSIzOTIiIHk9IjIxMCIgZm9udC1zaXplPSIxMSIgZm9udC13ZWlnaHQ9IjYwMCIgbGV0dGVyLXNwYWNpbmc9IjEiIGZpbGw9IiM1MjVCNTciPk1BVFJJWjwvdGV4dD48cmVjdCB4PSI1MTAiIHk9IjE5MCIgd2lkdGg9IjExNSIgaGVpZ2h0PSIxOTAiIHJ4PSIxMCIgZmlsbD0iI0VBRUJFNCIgc3Ryb2tlPSIjOUFBMzlDIi8+PHRleHQgeD0iNTIyIiB5PSIyMTAiIGZvbnQtc2l6ZT0iMTEiIGZvbnQtd2VpZ2h0PSI2MDAiIGxldHRlci1zcGFjaW5nPSIxIiBmaWxsPSIjNTI1QjU3Ij5GSUxJQUlTPC90ZXh0PjxyZWN0IHg9IjM5MiIgeT0iMjI1IiB3aWR0aD0iOTIiIGhlaWdodD0iNDAiIHJ4PSI2IiBmaWxsPSIjRkZGRkZGIiBzdHJva2U9IiNCNDc3MkEiIHN0cm9rZS13aWR0aD0iMS40Ii8+PHJlY3QgeD0iMzk5IiB5PSIyMzguMCIgd2lkdGg9IjE0IiBoZWlnaHQ9IjE0IiBmaWxsPSJub25lIiBzdHJva2U9IiNCNDc3MkEiIHN0cm9rZS13aWR0aD0iMS42Ii8+PGxpbmUgeDE9IjM5OSIgeTE9IjI0NS4wIiB4Mj0iNDEzIiB5Mj0iMjQ1LjAiIHN0cm9rZT0iI0I0NzcyQSIgc3Ryb2tlLXdpZHRoPSIxLjIiLz48bGluZSB4MT0iNDA2IiB5MT0iMjM4LjAiIHgyPSI0MDYiIHkyPSIyNDUuMCIgc3Ryb2tlPSIjQjQ3NzJBIiBzdHJva2Utd2lkdGg9IjEuMiIvPjx0ZXh0IHg9IjQxOSIgeT0iMjQ5LjAiIGZvbnQtc2l6ZT0iMTAuNSIgZm9udC13ZWlnaHQ9IjUwMCIgZmlsbD0iIzE3MUUyNyI+RmlyZXdhbGw8L3RleHQ+PHJlY3QgeD0iMzkyIiB5PSIzMDAiIHdpZHRoPSI5MiIgaGVpZ2h0PSI0MCIgcng9IjYiIGZpbGw9IiNGRkZGRkYiIHN0cm9rZT0iIzZCN0E4NiIgc3Ryb2tlLXdpZHRoPSIxLjQiLz48cmVjdCB4PSIzOTgiIHk9IjMxMy4wIiB3aWR0aD0iMTYiIGhlaWdodD0iMTEiIHJ4PSIxLjUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzZCN0E4NiIgc3Ryb2tlLXdpZHRoPSIxLjYiLz48bGluZSB4MT0iMzk2IiB5MT0iMzI3LjAiIHgyPSI0MTYiIHkyPSIzMjcuMCIgc3Ryb2tlPSIjNkI3QTg2IiBzdHJva2Utd2lkdGg9IjEuNiIvPjx0ZXh0IHg9IjQxOSIgeT0iMzI0LjAiIGZvbnQtc2l6ZT0iMTAuNSIgZm9udC13ZWlnaHQ9IjUwMCIgZmlsbD0iIzE3MUUyNyI+VXN1w6FyaW9zPC90ZXh0PjxyZWN0IHg9IjUyMiIgeT0iMjI1IiB3aWR0aD0iOTIiIGhlaWdodD0iNDAiIHJ4PSI2IiBmaWxsPSIjRkZGRkZGIiBzdHJva2U9IiNCNDc3MkEiIHN0cm9rZS13aWR0aD0iMS40Ii8+PHJlY3QgeD0iNTI5IiB5PSIyMzguMCIgd2lkdGg9IjE0IiBoZWlnaHQ9IjE0IiBmaWxsPSJub25lIiBzdHJva2U9IiNCNDc3MkEiIHN0cm9rZS13aWR0aD0iMS42Ii8+PGxpbmUgeDE9IjUyOSIgeTE9IjI0NS4wIiB4Mj0iNTQzIiB5Mj0iMjQ1LjAiIHN0cm9rZT0iI0I0NzcyQSIgc3Ryb2tlLXdpZHRoPSIxLjIiLz48bGluZSB4MT0iNTM2IiB5MT0iMjM4LjAiIHgyPSI1MzYiIHkyPSIyNDUuMCIgc3Ryb2tlPSIjQjQ3NzJBIiBzdHJva2Utd2lkdGg9IjEuMiIvPjx0ZXh0IHg9IjU0OSIgeT0iMjQ5LjAiIGZvbnQtc2l6ZT0iMTAuNSIgZm9udC13ZWlnaHQ9IjUwMCIgZmlsbD0iIzE3MUUyNyI+RmlyZXdhbGw8L3RleHQ+PHJlY3QgeD0iNTIyIiB5PSIzMDAiIHdpZHRoPSI5MiIgaGVpZ2h0PSI0MCIgcng9IjYiIGZpbGw9IiNGRkZGRkYiIHN0cm9rZT0iIzZCN0E4NiIgc3Ryb2tlLXdpZHRoPSIxLjQiLz48cmVjdCB4PSI1MjgiIHk9IjMxMy4wIiB3aWR0aD0iMTYiIGhlaWdodD0iMTEiIHJ4PSIxLjUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzZCN0E4NiIgc3Ryb2tlLXdpZHRoPSIxLjYiLz48bGluZSB4MT0iNTI2IiB5MT0iMzI3LjAiIHgyPSI1NDYiIHkyPSIzMjcuMCIgc3Ryb2tlPSIjNkI3QTg2IiBzdHJva2Utd2lkdGg9IjEuNiIvPjx0ZXh0IHg9IjU0OSIgeT0iMzI0LjAiIGZvbnQtc2l6ZT0iMTAuNSIgZm9udC13ZWlnaHQ9IjUwMCIgZmlsbD0iIzE3MUUyNyI+VXN1w6FyaW9zPC90ZXh0PjxsaW5lIHgxPSI0MzgiIHkxPSIyNjUiIHgyPSI0MzgiIHkyPSIzMDAiIHN0cm9rZT0iIzlBQTM5QyIgc3Ryb2tlLXdpZHRoPSIxLjYiLz48bGluZSB4MT0iNTY4IiB5MT0iMjY1IiB4Mj0iNTY4IiB5Mj0iMzAwIiBzdHJva2U9IiM5QUEzOUMiIHN0cm9rZS13aWR0aD0iMS42Ii8+PGxpbmUgeDE9IjQ1MCIgeTE9IjEwNCIgeDI9IjQzOCIgeTI9IjIyNSIgc3Ryb2tlPSIjQjQ3NzJBIiBzdHJva2Utd2lkdGg9IjIiLz48bGluZSB4MT0iNTAwIiB5MT0iMTA0IiB4Mj0iNTY4IiB5Mj0iMjI1IiBzdHJva2U9IiNCNDc3MkEiIHN0cm9rZS13aWR0aD0iMiIvPjwvc3ZnPg=="/><figcaption><b>Cliente do setor de mídia</b>Fortinet em HA, Web com NLB, AD, FTP, SQL e VPN com matriz e filiais</figcaption></figure>
+<figure><img alt="Topologia de cliente do varejo" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NDUgNDAwIiBmb250LWZhbWlseT0iUG9wcGlucyxTZWdvZSBVSSxBcmlhbCxzYW5zLXNlcmlmIj4KPHJlY3Qgd2lkdGg9IjY0NSIgaGVpZ2h0PSI0MDAiIGZpbGw9IiNGNEY0RjAiLz4KPHRleHQgeD0iMzIyLjUiIHk9IjMwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE2IiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjMTcxRTI3Ij5WaXJ0dWFsaXphw6fDo28gQXRpdm8vUGFzc2l2byBjb20gTVBMUzwvdGV4dD4KPGVsbGlwc2UgY3g9IjMzMCIgY3k9IjgwIiByeD0iNjUuMCIgcnk9IjI0IiBmaWxsPSIjRkZGRkZGIiBzdHJva2U9IiMxNzFFMjciIHN0cm9rZS13aWR0aD0iMS42Ii8+PHRleHQgeD0iMzMwIiB5PSI4NCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMiIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iIzE3MUUyNyI+TVBMUzwvdGV4dD48cmVjdCB4PSIyMCIgeT0iMTMwIiB3aWR0aD0iNDIwIiBoZWlnaHQ9IjI1MCIgcng9IjEwIiBmaWxsPSIjRUFFQkU0IiBzdHJva2U9IiM5QUEzOUMiLz48dGV4dCB4PSIzMiIgeT0iMTUwIiBmb250LXNpemU9IjExIiBmb250LXdlaWdodD0iNjAwIiBsZXR0ZXItc3BhY2luZz0iMSIgZmlsbD0iIzUyNUI1NyI+REFUQSBDRU5URVI8L3RleHQ+PHJlY3QgeD0iMTgwIiB5PSIxNTUiIHdpZHRoPSIxMDAiIGhlaWdodD0iNDAiIHJ4PSI2IiBmaWxsPSIjRkZGRkZGIiBzdHJva2U9IiNCNDc3MkEiIHN0cm9rZS13aWR0aD0iMS40Ii8+PHJlY3QgeD0iMTg3IiB5PSIxNjguMCIgd2lkdGg9IjE0IiBoZWlnaHQ9IjE0IiBmaWxsPSJub25lIiBzdHJva2U9IiNCNDc3MkEiIHN0cm9rZS13aWR0aD0iMS42Ii8+PGxpbmUgeDE9IjE4NyIgeTE9IjE3NS4wIiB4Mj0iMjAxIiB5Mj0iMTc1LjAiIHN0cm9rZT0iI0I0NzcyQSIgc3Ryb2tlLXdpZHRoPSIxLjIiLz48bGluZSB4MT0iMTk0IiB5MT0iMTY4LjAiIHgyPSIxOTQiIHkyPSIxNzUuMCIgc3Ryb2tlPSIjQjQ3NzJBIiBzdHJva2Utd2lkdGg9IjEuMiIvPjx0ZXh0IHg9IjIwNyIgeT0iMTc5LjAiIGZvbnQtc2l6ZT0iMTAuNSIgZm9udC13ZWlnaHQ9IjUwMCIgZmlsbD0iIzE3MUUyNyI+RmlyZXdhbGw8L3RleHQ+PHJlY3QgeD0iMzUiIHk9IjIxNSIgd2lkdGg9IjE5MCIgaGVpZ2h0PSI2MCIgcng9IjEwIiBmaWxsPSIjRUFFQkU0IiBzdHJva2U9IiM5QUEzOUMiLz48dGV4dCB4PSI0NyIgeT0iMjM1IiBmb250LXNpemU9IjExIiBmb250LXdlaWdodD0iNjAwIiBsZXR0ZXItc3BhY2luZz0iMSIgZmlsbD0iIzUyNUI1NyI+QVRJVk88L3RleHQ+PHJlY3QgeD0iMjM1IiB5PSIyMTUiIHdpZHRoPSIxOTAiIGhlaWdodD0iNjAiIHJ4PSIxMCIgZmlsbD0iIzE3MUUyNyIgc3Ryb2tlPSIjOUFBMzlDIi8+PHRleHQgeD0iMjQ3IiB5PSIyMzUiIGZvbnQtc2l6ZT0iMTEiIGZvbnQtd2VpZ2h0PSI2MDAiIGxldHRlci1zcGFjaW5nPSIxIiBmaWxsPSIjRkFGQUY3Ij5QQVNTSVZPPC90ZXh0PjxyZWN0IHg9IjQ1IiB5PSIyMzgiIHdpZHRoPSI1NSIgaGVpZ2h0PSIzMCIgcng9IjYiIGZpbGw9IiNGRkZGRkYiIHN0cm9rZT0iIzNBNUY1OCIgc3Ryb2tlLXdpZHRoPSIxLjQiLz48cmVjdCB4PSI1MiIgeT0iMjQ0LjAiIHdpZHRoPSIxNCIgaGVpZ2h0PSIxOCIgcng9IjIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzNBNUY1OCIgc3Ryb2tlLXdpZHRoPSIxLjYiLz48bGluZSB4MT0iNTUiIHkxPSIyNDkuMCIgeDI9IjYzIiB5Mj0iMjQ5LjAiIHN0cm9rZT0iIzNBNUY1OCIgc3Ryb2tlLXdpZHRoPSIxLjQiLz48bGluZSB4MT0iNTUiIHkxPSIyNTQuMCIgeDI9IjYzIiB5Mj0iMjU0LjAiIHN0cm9rZT0iIzNBNUY1OCIgc3Ryb2tlLXdpZHRoPSIxLjQiLz48dGV4dCB4PSI3MiIgeT0iMjU3LjAiIGZvbnQtc2l6ZT0iMTAuNSIgZm9udC13ZWlnaHQ9IjUwMCIgZmlsbD0iIzE3MUUyNyI+Vk0xPC90ZXh0PjxyZWN0IHg9IjI0NSIgeT0iMjM4IiB3aWR0aD0iNTUiIGhlaWdodD0iMzAiIHJ4PSI2IiBmaWxsPSIjRkZGRkZGIiBzdHJva2U9IiMzQTVGNTgiIHN0cm9rZS13aWR0aD0iMS40Ii8+PHJlY3QgeD0iMjUyIiB5PSIyNDQuMCIgd2lkdGg9IjE0IiBoZWlnaHQ9IjE4IiByeD0iMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjM0E1RjU4IiBzdHJva2Utd2lkdGg9IjEuNiIvPjxsaW5lIHgxPSIyNTUiIHkxPSIyNDkuMCIgeDI9IjI2MyIgeTI9IjI0OS4wIiBzdHJva2U9IiMzQTVGNTgiIHN0cm9rZS13aWR0aD0iMS40Ii8+PGxpbmUgeDE9IjI1NSIgeTE9IjI1NC4wIiB4Mj0iMjYzIiB5Mj0iMjU0LjAiIHN0cm9rZT0iIzNBNUY1OCIgc3Ryb2tlLXdpZHRoPSIxLjQiLz48dGV4dCB4PSIyNzIiIHk9IjI1Ny4wIiBmb250LXNpemU9IjEwLjUiIGZvbnQtd2VpZ2h0PSI1MDAiIGZpbGw9IiMxNzFFMjciPlZNMTwvdGV4dD48cmVjdCB4PSIxMDUiIHk9IjIzOCIgd2lkdGg9IjU1IiBoZWlnaHQ9IjMwIiByeD0iNiIgZmlsbD0iI0ZGRkZGRiIgc3Ryb2tlPSIjM0E1RjU4IiBzdHJva2Utd2lkdGg9IjEuNCIvPjxyZWN0IHg9IjExMiIgeT0iMjQ0LjAiIHdpZHRoPSIxNCIgaGVpZ2h0PSIxOCIgcng9IjIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzNBNUY1OCIgc3Ryb2tlLXdpZHRoPSIxLjYiLz48bGluZSB4MT0iMTE1IiB5MT0iMjQ5LjAiIHgyPSIxMjMiIHkyPSIyNDkuMCIgc3Ryb2tlPSIjM0E1RjU4IiBzdHJva2Utd2lkdGg9IjEuNCIvPjxsaW5lIHgxPSIxMTUiIHkxPSIyNTQuMCIgeDI9IjEyMyIgeTI9IjI1NC4wIiBzdHJva2U9IiMzQTVGNTgiIHN0cm9rZS13aWR0aD0iMS40Ii8+PHRleHQgeD0iMTMyIiB5PSIyNTcuMCIgZm9udC1zaXplPSIxMC41IiBmb250LXdlaWdodD0iNTAwIiBmaWxsPSIjMTcxRTI3Ij5WTTI8L3RleHQ+PHJlY3QgeD0iMzA1IiB5PSIyMzgiIHdpZHRoPSI1NSIgaGVpZ2h0PSIzMCIgcng9IjYiIGZpbGw9IiNGRkZGRkYiIHN0cm9rZT0iIzNBNUY1OCIgc3Ryb2tlLXdpZHRoPSIxLjQiLz48cmVjdCB4PSIzMTIiIHk9IjI0NC4wIiB3aWR0aD0iMTQiIGhlaWdodD0iMTgiIHJ4PSIyIiBmaWxsPSJub25lIiBzdHJva2U9IiMzQTVGNTgiIHN0cm9rZS13aWR0aD0iMS42Ii8+PGxpbmUgeDE9IjMxNSIgeTE9IjI0OS4wIiB4Mj0iMzIzIiB5Mj0iMjQ5LjAiIHN0cm9rZT0iIzNBNUY1OCIgc3Ryb2tlLXdpZHRoPSIxLjQiLz48bGluZSB4MT0iMzE1IiB5MT0iMjU0LjAiIHgyPSIzMjMiIHkyPSIyNTQuMCIgc3Ryb2tlPSIjM0E1RjU4IiBzdHJva2Utd2lkdGg9IjEuNCIvPjx0ZXh0IHg9IjMzMiIgeT0iMjU3LjAiIGZvbnQtc2l6ZT0iMTAuNSIgZm9udC13ZWlnaHQ9IjUwMCIgZmlsbD0iIzE3MUUyNyI+Vk0yPC90ZXh0PjxyZWN0IHg9IjE2NSIgeT0iMjM4IiB3aWR0aD0iNTUiIGhlaWdodD0iMzAiIHJ4PSI2IiBmaWxsPSIjRkZGRkZGIiBzdHJva2U9IiMzQTVGNTgiIHN0cm9rZS13aWR0aD0iMS40Ii8+PHJlY3QgeD0iMTcyIiB5PSIyNDQuMCIgd2lkdGg9IjE0IiBoZWlnaHQ9IjE4IiByeD0iMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjM0E1RjU4IiBzdHJva2Utd2lkdGg9IjEuNiIvPjxsaW5lIHgxPSIxNzUiIHkxPSIyNDkuMCIgeDI9IjE4MyIgeTI9IjI0OS4wIiBzdHJva2U9IiMzQTVGNTgiIHN0cm9rZS13aWR0aD0iMS40Ii8+PGxpbmUgeDE9IjE3NSIgeTE9IjI1NC4wIiB4Mj0iMTgzIiB5Mj0iMjU0LjAiIHN0cm9rZT0iIzNBNUY1OCIgc3Ryb2tlLXdpZHRoPSIxLjQiLz48dGV4dCB4PSIxOTIiIHk9IjI1Ny4wIiBmb250LXNpemU9IjEwLjUiIGZvbnQtd2VpZ2h0PSI1MDAiIGZpbGw9IiMxNzFFMjciPlZNMzwvdGV4dD48cmVjdCB4PSIzNjUiIHk9IjIzOCIgd2lkdGg9IjU1IiBoZWlnaHQ9IjMwIiByeD0iNiIgZmlsbD0iI0ZGRkZGRiIgc3Ryb2tlPSIjM0E1RjU4IiBzdHJva2Utd2lkdGg9IjEuNCIvPjxyZWN0IHg9IjM3MiIgeT0iMjQ0LjAiIHdpZHRoPSIxNCIgaGVpZ2h0PSIxOCIgcng9IjIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzNBNUY1OCIgc3Ryb2tlLXdpZHRoPSIxLjYiLz48bGluZSB4MT0iMzc1IiB5MT0iMjQ5LjAiIHgyPSIzODMiIHkyPSIyNDkuMCIgc3Ryb2tlPSIjM0E1RjU4IiBzdHJva2Utd2lkdGg9IjEuNCIvPjxsaW5lIHgxPSIzNzUiIHkxPSIyNTQuMCIgeDI9IjM4MyIgeTI9IjI1NC4wIiBzdHJva2U9IiMzQTVGNTgiIHN0cm9rZS13aWR0aD0iMS40Ii8+PHRleHQgeD0iMzkyIiB5PSIyNTcuMCIgZm9udC1zaXplPSIxMC41IiBmb250LXdlaWdodD0iNTAwIiBmaWxsPSIjMTcxRTI3Ij5WTTM8L3RleHQ+PGxpbmUgeDE9IjIzMCIgeTE9IjE5NSIgeDI9IjEzMCIgeTI9IjIxNSIgc3Ryb2tlPSIjOUFBMzlDIiBzdHJva2Utd2lkdGg9IjEuNiIvPjxsaW5lIHgxPSIyMzAiIHkxPSIxOTUiIHgyPSIzMzAiIHkyPSIyMTUiIHN0cm9rZT0iIzlBQTM5QyIgc3Ryb2tlLXdpZHRoPSIxLjYiLz48cmVjdCB4PSI0NSIgeT0iMzE1IiB3aWR0aD0iMTEwIiBoZWlnaHQ9IjQwIiByeD0iNiIgZmlsbD0iI0ZGRkZGRiIgc3Ryb2tlPSIjM0E1RjU4IiBzdHJva2Utd2lkdGg9IjEuNCIvPjxyZWN0IHg9IjUyIiB5PSIzMjYuMCIgd2lkdGg9IjE0IiBoZWlnaHQ9IjE4IiByeD0iMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjM0E1RjU4IiBzdHJva2Utd2lkdGg9IjEuNiIvPjxsaW5lIHgxPSI1NSIgeTE9IjMzMS4wIiB4Mj0iNjMiIHkyPSIzMzEuMCIgc3Ryb2tlPSIjM0E1RjU4IiBzdHJva2Utd2lkdGg9IjEuNCIvPjxsaW5lIHgxPSI1NSIgeTE9IjMzNi4wIiB4Mj0iNjMiIHkyPSIzMzYuMCIgc3Ryb2tlPSIjM0E1RjU4IiBzdHJva2Utd2lkdGg9IjEuNCIvPjx0ZXh0IHg9IjcyIiB5PSIzMzkuMCIgZm9udC1zaXplPSIxMC41IiBmb250LXdlaWdodD0iNTAwIiBmaWxsPSIjMTcxRTI3Ij5WaXJ0LTAxPC90ZXh0PjxyZWN0IHg9IjE3MCIgeT0iMzE1IiB3aWR0aD0iMTEwIiBoZWlnaHQ9IjQwIiByeD0iNiIgZmlsbD0iI0ZGRkZGRiIgc3Ryb2tlPSIjM0E1RjU4IiBzdHJva2Utd2lkdGg9IjEuNCIvPjxyZWN0IHg9IjE3NyIgeT0iMzI2LjAiIHdpZHRoPSIxNCIgaGVpZ2h0PSIxOCIgcng9IjIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzNBNUY1OCIgc3Ryb2tlLXdpZHRoPSIxLjYiLz48bGluZSB4MT0iMTgwIiB5MT0iMzMxLjAiIHgyPSIxODgiIHkyPSIzMzEuMCIgc3Ryb2tlPSIjM0E1RjU4IiBzdHJva2Utd2lkdGg9IjEuNCIvPjxsaW5lIHgxPSIxODAiIHkxPSIzMzYuMCIgeDI9IjE4OCIgeTI9IjMzNi4wIiBzdHJva2U9IiMzQTVGNTgiIHN0cm9rZS13aWR0aD0iMS40Ii8+PHRleHQgeD0iMTk3IiB5PSIzMzkuMCIgZm9udC1zaXplPSIxMC41IiBmb250LXdlaWdodD0iNTAwIiBmaWxsPSIjMTcxRTI3Ij5WaXJ0LTAyPC90ZXh0PjxyZWN0IHg9IjMwNSIgeT0iMzE1IiB3aWR0aD0iMTEwIiBoZWlnaHQ9IjQwIiByeD0iNiIgZmlsbD0iI0ZGRkZGRiIgc3Ryb2tlPSIjMTcxRTI3IiBzdHJva2Utd2lkdGg9IjEuNCIvPjxlbGxpcHNlIGN4PSIzMTkiIGN5PSIzMjkuMCIgcng9IjciIHJ5PSIzIiBmaWxsPSJub25lIiBzdHJva2U9IiMxNzFFMjciIHN0cm9rZS13aWR0aD0iMS42Ii8+PHBhdGggZD0iTTMxMiAzMjkuMCB2MTEgYTcgMyAwIDAgMCAxNCAwIHYtMTEiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzE3MUUyNyIgc3Ryb2tlLXdpZHRoPSIxLjYiLz48dGV4dCB4PSIzMzIiIHk9IjMzOS4wIiBmb250LXNpemU9IjEwLjUiIGZvbnQtd2VpZ2h0PSI1MDAiIGZpbGw9IiMxNzFFMjciPkJhY2t1cDwvdGV4dD48bGluZSB4MT0iMTAwIiB5MT0iMjc1IiB4Mj0iMTAwIiB5Mj0iMzE1IiBzdHJva2U9IiM5QUEzOUMiIHN0cm9rZS13aWR0aD0iMS42Ii8+PGxpbmUgeDE9IjIyNSIgeTE9IjI3NSIgeDI9IjIyNSIgeTI9IjMxNSIgc3Ryb2tlPSIjOUFBMzlDIiBzdHJva2Utd2lkdGg9IjEuNiIvPjxsaW5lIHgxPSIxNTUiIHkxPSIzMzUiIHgyPSIxNzAiIHkyPSIzMzUiIHN0cm9rZT0iIzNBNUY1OCIgc3Ryb2tlLXdpZHRoPSIyIi8+PGxpbmUgeDE9IjI4MCIgeTE9IjMzNSIgeDI9IjMwNSIgeTI9IjMzNSIgc3Ryb2tlPSIjM0E1RjU4IiBzdHJva2Utd2lkdGg9IjEuNiIgc3Ryb2tlLWRhc2hhcnJheT0iNSA0Ii8+PGxpbmUgeDE9IjIzMCIgeTE9IjE1NSIgeDI9IjMwMCIgeTI9IjEwMCIgc3Ryb2tlPSIjQjQ3NzJBIiBzdHJva2Utd2lkdGg9IjIiLz48cmVjdCB4PSI0NzAiIHk9IjIwMCIgd2lkdGg9IjE1NSIgaGVpZ2h0PSIxNDAiIHJ4PSIxMCIgZmlsbD0iI0VBRUJFNCIgc3Ryb2tlPSIjOUFBMzlDIi8+PHRleHQgeD0iNDgyIiB5PSIyMjAiIGZvbnQtc2l6ZT0iMTEiIGZvbnQtd2VpZ2h0PSI2MDAiIGxldHRlci1zcGFjaW5nPSIxIiBmaWxsPSIjNTI1QjU3Ij5FU0NSSVTDk1JJTzwvdGV4dD48cmVjdCB4PSI0OTAiIHk9IjIzNSIgd2lkdGg9IjExNSIgaGVpZ2h0PSI0MCIgcng9IjYiIGZpbGw9IiNGRkZGRkYiIHN0cm9rZT0iI0I0NzcyQSIgc3Ryb2tlLXdpZHRoPSIxLjQiLz48cmVjdCB4PSI0OTciIHk9IjI0OC4wIiB3aWR0aD0iMTQiIGhlaWdodD0iMTQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI0I0NzcyQSIgc3Ryb2tlLXdpZHRoPSIxLjYiLz48bGluZSB4MT0iNDk3IiB5MT0iMjU1LjAiIHgyPSI1MTEiIHkyPSIyNTUuMCIgc3Ryb2tlPSIjQjQ3NzJBIiBzdHJva2Utd2lkdGg9IjEuMiIvPjxsaW5lIHgxPSI1MDQiIHkxPSIyNDguMCIgeDI9IjUwNCIgeTI9IjI1NS4wIiBzdHJva2U9IiNCNDc3MkEiIHN0cm9rZS13aWR0aD0iMS4yIi8+PHRleHQgeD0iNTE3IiB5PSIyNTkuMCIgZm9udC1zaXplPSIxMC41IiBmb250LXdlaWdodD0iNTAwIiBmaWxsPSIjMTcxRTI3Ij5GaXJld2FsbDwvdGV4dD48cmVjdCB4PSI0OTAiIHk9IjI5MCIgd2lkdGg9IjExNSIgaGVpZ2h0PSI0MCIgcng9IjYiIGZpbGw9IiNGRkZGRkYiIHN0cm9rZT0iIzZCN0E4NiIgc3Ryb2tlLXdpZHRoPSIxLjQiLz48cmVjdCB4PSI0OTYiIHk9IjMwMy4wIiB3aWR0aD0iMTYiIGhlaWdodD0iMTEiIHJ4PSIxLjUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzZCN0E4NiIgc3Ryb2tlLXdpZHRoPSIxLjYiLz48bGluZSB4MT0iNDk0IiB5MT0iMzE3LjAiIHgyPSI1MTQiIHkyPSIzMTcuMCIgc3Ryb2tlPSIjNkI3QTg2IiBzdHJva2Utd2lkdGg9IjEuNiIvPjx0ZXh0IHg9IjUxNyIgeT0iMzE0LjAiIGZvbnQtc2l6ZT0iMTAuNSIgZm9udC13ZWlnaHQ9IjUwMCIgZmlsbD0iIzE3MUUyNyI+VXN1w6FyaW9zPC90ZXh0PjxsaW5lIHgxPSI1NDciIHkxPSIyNzUiIHgyPSI1NDciIHkyPSIyOTAiIHN0cm9rZT0iIzlBQTM5QyIgc3Ryb2tlLXdpZHRoPSIxLjYiLz48bGluZSB4MT0iMzgwIiB5MT0iOTUiIHgyPSI1NDciIHkyPSIyMzUiIHN0cm9rZT0iI0I0NzcyQSIgc3Ryb2tlLXdpZHRoPSIyIi8+PC9zdmc+"/><figcaption><b>Cliente do varejo</b>Virtualização ativo/passivo, backup dedicado e MPLS</figcaption></figure>
+</div>
+</div>
+</div>
+</section>
+<section id="datacenter">
+<div class="wrap">
+<div class="shead"><span class="num micro">05</span><h2>Iniciativa estratégica em curso</h2></div>
+<div class="status-tag micro">EM ANDAMENTO — FASE DE RFP / APRESENTAÇÃO À DIRETORIA</div>
+<div class="case-title">Modernização de Data Center</div>
+<div class="case-context">Migração para 2 polos de Data Center Tier III com balanceamento de carga</div>
+<div class="pae">
+<div class="pae-col"><div class="lab micro">CONTEXTO</div><p>Ambiente atual com custo de R$ 150 mil/mês, sem a redundância geográfica desejada para os serviços críticos da operação.</p></div>
+<div class="pae-col"><div class="lab micro">PROPOSTA</div><p>Divisão da carga entre 2 polos Tier III — Equinix (centro de São Paulo) e Ascenty — com capacidade plena espelhada entre os sites.</p></div>
+<div class="pae-col"><div class="lab micro">OBJETIVO</div><p>Alta disponibilidade, redundância, redução de CAPEX para OPEX, previsibilidade de custos e escalabilidade.</p></div>
+</div>
+<div class="chips">
+<span class="chip"><b>2×</b> polos Tier III, capacidade plena espelhada</span>
+<span class="chip"><b>198 vCPU</b> por polo</span>
+<span class="chip"><b>120 TB</b> storage bruto (RAID 10) por polo</span>
+<span class="chip"><b>1 Gbps</b> redundante por polo</span>
+<span class="chip"><b>R$ 106—184 mil/mês</b> custo total projetado</span>
+</div>
+<p class="note">Escopo inclui migração de 5 bancos de dados SQL Server e 15 licenças Microsoft Windows Server, com replicação entre polos via internet e comunicação entre ambientes pela SD-WAN já implantada pela operação — sem necessidade de circuito dedicado.</p>
+</div>
+</section>
+<section id="contato">
+<div class="wrap">
+<div class="shead"><span class="num micro">06</span><h2>Contato</h2></div>
+<p style="color:var(--ink-soft); max-width:60ch; font-size:15px;">Disponível para conversas sobre posições de Gerência e Coordenação de TI, Infraestrutura, Redes e Segurança.</p>
+<div class="contact-grid">
+<div class="contact-cell"><div class="l micro">NOME</div><div class="v">Paulo Roberto Proni Ribeiro</div></div>
+<div class="contact-cell"><div class="l micro">ASSINA COMO</div><div class="v">Paulo Proni</div></div>
+<div class="contact-cell"><div class="l micro">E-MAIL</div><div class="v"><a href="mailto:paulo_proni@hotmail.com">paulo_proni@hotmail.com</a></div></div>
+<div class="contact-cell"><div class="l micro">TELEFONE</div><div class="v"><a href="tel:+5511910219001">(11) 91021-9001</a></div></div>
+<div class="contact-cell"><div class="l micro">LINKEDIN</div><div class="v"><a href="https://www.linkedin.com/in/paulo-proni-647aaa154" rel="noopener" target="_blank">linkedin.com/in/paulo-proni-647aaa154</a></div></div>
+<div class="contact-cell"><div class="l micro">LOCALIZAÇÃO</div><div class="v">São Paulo</div></div>
+</div>
+</div>
+</section>
+<footer>Paulo Proni · Portfólio Executivo</footer>
+<div id="lightbox"><img alt=""/></div>
+<script>
+  var nav = document.getElementById('nav');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 40){ nav.classList.add('solid'); } else { nav.classList.remove('solid'); }
+  });
+  var toggle = document.getElementById('navToggle');
+  var links = document.getElementById('navlinks');
+  toggle.addEventListener('click', function(){ links.classList.toggle('open'); });
+  links.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){ links.classList.remove('open'); });
+  });
+  var lb = document.getElementById('lightbox'), lbImg = lb.querySelector('img');
+  document.querySelectorAll('.gallery img').forEach(function(img){
+    img.addEventListener('click', function(){ lbImg.src = img.src; lb.style.display = 'flex'; });
+  });
+  lb.addEventListener('click', function(){ lb.style.display = 'none'; });
+</script>
+</body>
+</html>
